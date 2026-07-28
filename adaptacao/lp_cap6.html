@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Adaptação Cecília — LP Capítulo 6 — Últimas notícias</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin:0; padding:0; }
+  body { font-family:'Nunito',sans-serif; background:#e7effa; color:#3a3a3a; padding:24px 12px; }
+  a.voltar { display:inline-block; margin:0 auto 18px auto; max-width:800px; color:#1a5a76; font-weight:800; text-decoration:none; }
+  .capa { max-width:800px; margin:0 auto 30px auto; background:white; border-radius:20px; padding:26px 30px; box-shadow:0 6px 22px rgba(0,0,0,0.10); }
+  .capa h1 { color:#1a5a76; font-size:23px; margin-bottom:6px; }
+  .capa .sub { color:#2a86ad; font-weight:700; margin-bottom:16px; }
+  .capa h3 { color:#2f7a3d; font-size:14.5px; margin:14px 0 6px 0; }
+  .capa ul { margin-left:20px; font-size:13.5px; line-height:1.7; }
+  .capa .nota { background:#fff4e0; border:2px dashed #f0a93c; border-radius:12px; padding:12px 16px; font-size:13px; margin-top:14px; }
+
+  .folha { max-width:800px; margin:0 auto 30px auto; background:#fdfbf7;
+    background-image: repeating-linear-gradient(to bottom, transparent 0px, transparent 31px, #dde7f2 31px, #dde7f2 32px);
+    border-radius:20px; padding:24px 28px; box-shadow:0 6px 22px rgba(0,0,0,0.10); }
+
+  .cabecalho { display:flex; justify-content:space-between; align-items:center; background:#2a86ad; border-radius:14px; padding:11px 18px; margin-bottom:14px; }
+  .cabecalho h1 { color:white; font-size:17px; font-weight:900; }
+  .cabecalho .info { background:white; color:#1a5a76; font-weight:800; font-size:12px; padding:4px 12px; border-radius:20px; }
+  .ref { font-size:12px; color:#7a7a7a; font-style:italic; margin-bottom:12px; }
+
+  .card { border-radius:14px; padding:14px 16px; border:2px solid; margin-bottom:6px; }
+  .card h4 { font-size:14.5px; margin-bottom:8px; }
+
+  .card-roxo { background:#f3effa; border-color:#b986d6; } .card-roxo h4{color:#5d1c85;}
+  .card-verde { background:#eef8ef; border-color:#6cbf7a; } .card-verde h4{color:#2f7a3d;}
+  .card-amarelo { background:#fffbe8; border-color:#f0c93c; } .card-amarelo h4{color:#a67c00;}
+  .card-azul { background:#eaf6fb; border-color:#58b6d9; } .card-azul h4{color:#1a5a76;}
+
+  .opcao-grande { display:flex; align-items:center; gap:10px; background:white; border:2px solid #6cbf7a; border-radius:10px; padding:8px 12px; margin-bottom:7px; font-size:14px; }
+  .checkbox-grande { width:20px; height:20px; border:2.5px solid #2f7a3d; border-radius:5px; background:white; flex-shrink:0; }
+  .subparte-titulo { font-weight:800; color:#5d1c85; font-size:13.5px; margin:10px 0 6px 0; }
+
+  .banco-palavras { display:flex; flex-wrap:wrap; gap:8px; background:white; border:2px dashed #f0c93c; border-radius:10px; padding:10px 12px; margin-bottom:12px; }
+  .palavra-chip { background:#fffbe8; border:1.5px solid #f0c93c; border-radius:20px; padding:4px 12px; font-size:13px; font-weight:700; color:#a67c00; }
+
+  .linha-numerada { display:flex; align-items:center; gap:8px; margin-bottom:8px; }
+  .linha-numerada .num { font-weight:800; color:#a67c00; min-width:20px; }
+  .linha-numerada .linha { flex:1; border-bottom:2px solid #a67c00; height:22px; }
+
+  table.tabela-organizar { width:100%; border-collapse:collapse; background:white; border-radius:10px; overflow:hidden; margin-top:4px; }
+  table.tabela-organizar td { border-top:1px solid #d9e7f0; padding:9px 10px; font-size:13.5px; }
+  table.tabela-organizar td:first-child { width:45%; font-weight:700; color:#1a5a76; background:#eaf6fb; }
+  table.tabela-organizar td:last-child { height:34px; }
+
+  .vf-linha, .simnao-linha { display:flex; align-items:center; justify-content:space-between; gap:10px; background:white; border-radius:10px; padding:8px 12px; margin-bottom:6px; font-size:13.5px; }
+  .vf-opcoes, .simnao-opcoes { display:flex; gap:10px; flex-shrink:0; }
+  .vf-opcoes label, .simnao-opcoes label { display:flex; align-items:center; gap:4px; font-weight:700; font-size:12.5px; }
+
+  .transformar-linha { display:flex; align-items:center; gap:10px; margin-bottom:8px; }
+  .transformar-pronome { min-width:70px; font-weight:800; color:#5d1c85; background:white; border:1.5px solid #b986d6; border-radius:8px; padding:6px 10px; text-align:center; font-size:13px; }
+  .transformar-linha .linha { flex:1; border-bottom:2px solid #5d1c85; height:24px; }
+
+  .instrucao-destaque { background:white; border:2px dashed #58b6d9; border-radius:10px; padding:10px 12px; font-size:13.5px; margin-bottom:6px; }
+
+  .classificar-cols { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:6px; }
+  .classificar-col { background:white; border-radius:10px; padding:10px; }
+  .classificar-col .titulo { font-weight:800; text-align:center; padding:6px; border-radius:8px; margin-bottom:8px; font-size:13px; color:white; }
+  .classificar-linha { border-bottom:2px solid #d9e7f0; height:26px; margin-bottom:4px; }
+
+  @media print { body{background:white;padding:0;} .folha{box-shadow:none; page-break-after:always;} .capa{box-shadow:none;} }
+</style>
+</head>
+<body>
+
+<a class="voltar" href="index.html">⬅ Voltar ao índice</a>
+
+<div class="capa">
+  <h1>📗 Adaptação "Cecília" — Língua Portuguesa</h1>
+  <div class="sub">4º ano · Capítulo 6 — "Últimas notícias"</div>
+
+  <h3>✅ O que foi adaptado</h3>
+  <ul>
+    <li>Atividades de <strong>interpretação de notícia/reportagem</strong> (quadros de organização quem/onde/quando), <strong>gramática</strong> (pronomes, sinônimos/antônimos, s/z, s/ss) que pedem marcar, completar ou classificar.</li>
+  </ul>
+
+  <h3>🚫 O que não foi adaptado (e por quê)</h3>
+  <ul>
+    <li><strong>Rotinas de pensamento em grupo</strong> ("pense, troque, compartilhe") — são atividades orais/coletivas conduzidas pelo professor.</li>
+    <li><strong>Caça-palavras</strong> (p.165, 178) — são tarefas de busca visual-espacial; o formato já é adequado sem reestruturação.</li>
+    <li><strong>Produção de notícia/reportagem (Missão 3, p.191-192)</strong> — já vem com roteiro estruturado passo a passo no livro; e é uma tarefa de escrita criativa colaborativa, que não deve ser reduzida a "uma resposta certa".</li>
+    <li><strong>Desenhos e ilustrações</strong> (p.166, 192) — tarefas artísticas abertas.</li>
+  </ul>
+
+  <div class="nota">💡 Este capítulo tem muitas atividades (40 páginas). Selecionei as principais de cada Missão para validação; se a coordenação aprovar o formato, aplico o mesmo modelo nas atividades restantes.</div>
+</div>
+
+<div id="folhas"></div>
+
+<script>
+const atividades = [
+  { ref: "Questões 1 e 2 · Página 162 — Seus hábitos com notícias",
+    tipo: "simnao",
+    itens: ["Você assiste a telejornais ou lê notícias na internet?","Na sua casa, assistir a telejornais ou ler notícias é um hábito?"] },
+
+  { ref: "Questão 3 · Página 162 — Explique a importância das notícias",
+    tipo: "aberta", linhas: 4 },
+
+  { ref: "Questão 3 · Página 159 — Sobre 'Umbuzeiro verdadeiro'",
+    tipo: "alternativas-partes",
+    partes: ["a) A história é sobre:", "b) A história se passa em um tempo:"],
+    opcoesPorParte: [
+      ["uma família de agricultores","um grupo de agricultores","um casal de idosos"],
+      ["indefinido, pois não sabemos quando os eventos aconteceram","passado, pois sabemos que ocorreu na década de 1920","presente, pois os eventos estão acontecendo e sendo narrados"]
+    ] },
+
+  { ref: "Questão 6 · Página 160 — Preencha o quadro sobre o texto",
+    tipo: "tabela",
+    linhas: ["Qual é o assunto do texto?","Quem são os personagens principais?","Onde se passa a história?","Quando acontecem os eventos?","Quais proveitos podem ser tirados do umbuzeiro?"] },
+
+  { ref: "Questão 5 · Página 163 — Complete usando o banco de palavras",
+    tipo: "completar",
+    banco: ["notícia","popular","acontecimentos","ensinar","falado"],
+    numLinhas: 2 },
+
+  { ref: "Questão 1 · Página 165 · Para Praticar — Complete as frases",
+    tipo: "completar",
+    banco: ["fotografia","lide","título (manchete)","corpo da notícia","notícia"],
+    numLinhas: 5 },
+
+  { ref: "Questão 1 · Página 169 (Missão 2) — Preencha o quadro sobre a reportagem",
+    tipo: "tabela",
+    linhas: ["Qual é o assunto do texto?","Quem fez a descoberta?","Onde foi feita a descoberta?","Como foi feita a descoberta?"] },
+
+  { ref: "Questão 3 · Página 169 — Complete as mensagens com os pronomes",
+    tipo: "completar",
+    banco: ["ele/dele","ela/dela","eu/meu","você/seu","nós/nossa"],
+    numLinhas: 6 },
+
+  { ref: "Questão 4 · Página 170 — Marque as afirmações corretas sobre pronomes",
+    tipo: "alternativas", multipla: true,
+    opcoes: [
+      "Nas mensagens, faltavam os pronomes pessoais e possessivos.",
+      "Os pronomes pessoais indicam quem está falando ou fazendo algo.",
+      "Não é importante sabermos quem disse ou fez algo.",
+      "Os pronomes possessivos indicam a relação de posse."
+    ] },
+
+  { ref: "Questão 4 · Página 172 — Reescreva a frase trocando o pronome",
+    tipo: "transformar",
+    frase: "Eu vi a flor mais fedida do mundo.",
+    pronomes: ["Você","Ele","Nós","Vocês","Eles"] },
+
+  { ref: "Questão 5 · Página 179 · Como se escreve — Classifique as palavras",
+    tipo: "classificar",
+    colunas: ["Som de Z", "Som de S"],
+    corColunas: ["#2f7a3d", "#a67c00"],
+    banco: ["Possibilidade","Casa","Defesa","Análise","Assinar","Desenho","Base","Depressa","Aviso","Estresse","Isolado","Lapiseira","Impasse","Fracasso","Pássaro","Fase","Atencioso","Assunto"] },
+
+  { ref: "Questão 2 · Página 174 — Substitua por sinônimos",
+    tipo: "transformar-simples",
+    itens: [
+      "a) O chiclete ficou colado no chão do jardim botânico.",
+      "b) Eu gostaria que essa planta fosse inodora.",
+      "c) Os cientistas fazem descobertas todos os dias.",
+      "d) A planta mais fedida do mundo é visível em jardins botânicos.",
+      "e) Descobri que a flor era menos fedida do que eu achava."
+    ] },
+];
+
+// ---------- Renderizadores ----------
+
+function renderAlternativas(a) {
+  let html = `<div class="card card-verde"><h4>Marque a(s) alternativa(s) correta(s)</h4>`;
+  a.opcoes.forEach(op => html += `<div class="opcao-grande"><span class="checkbox-grande"></span>${op}</div>`);
+  html += `</div>`;
+  return html;
+}
+
+function renderAlternativasPartes(a) {
+  let html = `<div class="card card-verde"><h4>Marque a alternativa correta em cada parte</h4>`;
+  a.partes.forEach((parte, i) => {
+    html += `<div class="subparte-titulo">${parte}</div>`;
+    a.opcoesPorParte[i].forEach(op => html += `<div class="opcao-grande"><span class="checkbox-grande"></span>${op}</div>`);
+  });
+  html += `</div>`;
+  return html;
+}
+
+function renderTabela(a) {
+  let html = `<div class="card card-roxo"><h4>Organize as informações do texto</h4><table class="tabela-organizar">`;
+  a.linhas.forEach(l => html += `<tr><td>${l}</td><td></td></tr>`);
+  html += `</table></div>`;
+  return html;
+}
+
+function renderCompletar(a) {
+  let html = `<div class="card card-amarelo"><h4>Banco de palavras — use cada uma só uma vez</h4><div class="banco-palavras">`;
+  a.banco.forEach(p => html += `<span class="palavra-chip">${p}</span>`);
+  html += `</div><h4>Complete</h4>`;
+  for (let i = 1; i <= a.numLinhas; i++) {
+    html += `<div class="linha-numerada"><span class="num">${i}.</span><span class="linha"></span></div>`;
+  }
+  html += `</div>`;
+  return html;
+}
+
+function renderClassificar(a) {
+  let html = `<div class="card card-roxo"><h4>Banco de palavras</h4><div class="banco-palavras">`;
+  a.banco.forEach(p => html += `<span class="palavra-chip">${p}</span>`);
+  html += `</div><h4>Classifique cada palavra na coluna certa</h4><div class="classificar-cols">`;
+  a.colunas.forEach((col, i) => {
+    html += `<div class="classificar-col"><div class="titulo" style="background:${a.corColunas[i]}">${col}</div>`;
+    for (let j = 0; j < 6; j++) html += `<div class="classificar-linha"></div>`;
+    html += `</div>`;
+  });
+  html += `</div></div>`;
+  return html;
+}
+
+function renderTransformar(a) {
+  let html = `<div class="card card-azul"><h4>Frase original: "${a.frase}"</h4><h4>Reescreva trocando o sujeito</h4>`;
+  a.pronomes.forEach(p => {
+    html += `<div class="transformar-linha"><span class="transformar-pronome">${p}</span><span class="linha"></span></div>`;
+  });
+  html += `</div>`;
+  return html;
+}
+
+function renderTransformarSimples(a) {
+  let html = `<div class="card card-azul"><h4>Reescreva cada frase substituindo a palavra destacada por um sinônimo</h4>`;
+  a.itens.forEach(item => {
+    html += `<div class="subparte-titulo" style="color:#1a5a76;">${item}</div><div class="linha-numerada"><span class="linha"></span></div>`;
+  });
+  html += `</div>`;
+  return html;
+}
+
+function renderSimNao(a) {
+  let html = `<div class="card card-amarelo"><h4>Responda</h4>`;
+  a.itens.forEach(item => {
+    html += `<div class="simnao-linha"><span>${item}</span><span class="simnao-opcoes"><label><span class="checkbox-grande" style="width:16px;height:16px;"></span>Sim</label><label><span class="checkbox-grande" style="width:16px;height:16px;"></span>Não</label></span></div>`;
+  });
+  html += `</div>`;
+  return html;
+}
+
+function renderAberta(a) {
+  let html = `<div class="card card-azul"><h4>Escreva sua resposta</h4>`;
+  for (let i = 0; i < a.linhas; i++) html += `<div class="linha-numerada"><span class="linha"></span></div>`;
+  html += `</div>`;
+  return html;
+}
+
+const renderers = {
+  "alternativas": renderAlternativas,
+  "alternativas-partes": renderAlternativasPartes,
+  "tabela": renderTabela,
+  "completar": renderCompletar,
+  "classificar": renderClassificar,
+  "transformar": renderTransformar,
+  "transformar-simples": renderTransformarSimples,
+  "simnao": renderSimNao,
+  "aberta": renderAberta,
+};
+
+function gerarFolha(a) {
+  return `
+  <div class="folha">
+    <div class="cabecalho">
+      <h1>✅ FAÇA ASSIM</h1>
+      <div class="info">LÍNGUA PORTUGUESA</div>
+    </div>
+    <div class="ref">${a.ref}</div>
+    ${renderers[a.tipo](a)}
+  </div>`;
+}
+
+document.getElementById('folhas').innerHTML = atividades.map(gerarFolha).join('');
+</script>
+
+</body>
+</html>

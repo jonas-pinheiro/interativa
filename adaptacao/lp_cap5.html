@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Adaptação Cecília — LP Capítulo 5 — Dúvidas, reclamações e sugestões</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin:0; padding:0; }
+  body { font-family:'Nunito',sans-serif; background:#e7effa; color:#3a3a3a; padding:24px 12px; }
+  a.voltar { display:inline-block; margin:0 auto 18px auto; max-width:800px; color:#1a5a76; font-weight:800; text-decoration:none; }
+  .capa { max-width:800px; margin:0 auto 30px auto; background:white; border-radius:20px; padding:26px 30px; box-shadow:0 6px 22px rgba(0,0,0,0.10); }
+  .capa h1 { color:#1a5a76; font-size:23px; margin-bottom:6px; }
+  .capa .sub { color:#2a86ad; font-weight:700; margin-bottom:16px; }
+  .capa h3 { color:#2f7a3d; font-size:14.5px; margin:14px 0 6px 0; }
+  .capa ul { margin-left:20px; font-size:13.5px; line-height:1.7; }
+  .capa .nota { background:#fff4e0; border:2px dashed #f0a93c; border-radius:12px; padding:12px 16px; font-size:13px; margin-top:14px; }
+
+  .folha { max-width:800px; margin:0 auto 30px auto; background:#fdfbf7;
+    background-image: repeating-linear-gradient(to bottom, transparent 0px, transparent 31px, #dde7f2 31px, #dde7f2 32px);
+    border-radius:20px; padding:24px 28px; box-shadow:0 6px 22px rgba(0,0,0,0.10); }
+
+  .cabecalho { display:flex; justify-content:space-between; align-items:center; background:#2a86ad; border-radius:14px; padding:11px 18px; margin-bottom:14px; }
+  .cabecalho h1 { color:white; font-size:17px; font-weight:900; }
+  .cabecalho .info { background:white; color:#1a5a76; font-weight:800; font-size:12px; padding:4px 12px; border-radius:20px; }
+  .ref { font-size:12px; color:#7a7a7a; font-style:italic; margin-bottom:12px; }
+
+  .card { border-radius:14px; padding:14px 16px; border:2px solid; margin-bottom:6px; }
+  .card h4 { font-size:14.5px; margin-bottom:8px; }
+
+  .card-roxo { background:#f3effa; border-color:#b986d6; } .card-roxo h4{color:#5d1c85;}
+  .card-verde { background:#eef8ef; border-color:#6cbf7a; } .card-verde h4{color:#2f7a3d;}
+  .card-amarelo { background:#fffbe8; border-color:#f0c93c; } .card-amarelo h4{color:#a67c00;}
+  .card-azul { background:#eaf6fb; border-color:#58b6d9; } .card-azul h4{color:#1a5a76;}
+
+  .opcao-grande { display:flex; align-items:center; gap:10px; background:white; border:2px solid #6cbf7a; border-radius:10px; padding:8px 12px; margin-bottom:7px; font-size:14px; }
+  .checkbox-grande { width:20px; height:20px; border:2.5px solid #2f7a3d; border-radius:5px; background:white; flex-shrink:0; }
+  .subparte-titulo { font-weight:800; color:#5d1c85; font-size:13.5px; margin:10px 0 6px 0; }
+
+  .banco-palavras { display:flex; flex-wrap:wrap; gap:8px; background:white; border:2px dashed #f0c93c; border-radius:10px; padding:10px 12px; margin-bottom:12px; }
+  .palavra-chip { background:#fffbe8; border:1.5px solid #f0c93c; border-radius:20px; padding:4px 12px; font-size:13px; font-weight:700; color:#a67c00; }
+
+  .linha-numerada { display:flex; align-items:center; gap:8px; margin-bottom:8px; }
+  .linha-numerada .num { font-weight:800; color:#a67c00; min-width:20px; }
+  .linha-numerada .linha { flex:1; border-bottom:2px solid #a67c00; height:22px; }
+
+  table.tabela-organizar { width:100%; border-collapse:collapse; background:white; border-radius:10px; overflow:hidden; margin-top:4px; }
+  table.tabela-organizar td { border-top:1px solid #d9e7f0; padding:9px 10px; font-size:13.5px; }
+  table.tabela-organizar td:first-child { width:45%; font-weight:700; color:#1a5a76; background:#eaf6fb; }
+  table.tabela-organizar td:last-child { height:34px; }
+
+  .vf-linha, .simnao-linha { display:flex; align-items:center; justify-content:space-between; gap:10px; background:white; border-radius:10px; padding:8px 12px; margin-bottom:6px; font-size:13.5px; }
+  .vf-opcoes, .simnao-opcoes { display:flex; gap:10px; flex-shrink:0; }
+  .vf-opcoes label, .simnao-opcoes label { display:flex; align-items:center; gap:4px; font-weight:700; font-size:12.5px; }
+
+  .cor-legenda { display:flex; align-items:center; gap:10px; background:white; border-radius:10px; padding:8px 12px; margin-bottom:6px; font-size:13px; }
+  .cor-swatch { width:22px; height:22px; border-radius:6px; flex-shrink:0; border:1.5px solid rgba(0,0,0,0.15); }
+
+  .transformar-linha { display:flex; align-items:center; gap:10px; margin-bottom:8px; }
+  .transformar-pronome { min-width:70px; font-weight:800; color:#5d1c85; background:white; border:1.5px solid #b986d6; border-radius:8px; padding:6px 10px; text-align:center; font-size:13px; }
+  .transformar-linha .linha { flex:1; border-bottom:2px solid #5d1c85; height:24px; }
+
+  .instrucao-destaque { background:white; border:2px dashed #58b6d9; border-radius:10px; padding:10px 12px; font-size:13.5px; margin-bottom:6px; }
+
+  @media print { body{background:white;padding:0;} .folha{box-shadow:none; page-break-after:always;} .capa{box-shadow:none;} }
+</style>
+</head>
+<body>
+
+<a class="voltar" href="index.html">⬅ Voltar ao índice</a>
+
+<div class="capa">
+  <h1>📗 Adaptação "Cecília" — Língua Portuguesa</h1>
+  <div class="sub">4º ano · Capítulo 5 — "Dúvidas, reclamações e sugestões"</div>
+
+  <h3>✅ O que foi adaptado</h3>
+  <ul>
+    <li>As atividades que exigem <strong>marcar, classificar ou completar informações</strong> a partir dos documentos e da carta apresentados no livro (boleto, conta de consumo, carta de reclamação) — o foco é deixar as opções bem grandes e organizadas para facilitar a marcação e a localização da informação.</li>
+  </ul>
+
+  <h3>🚫 O que não foi adaptado (e por quê)</h3>
+  <ul>
+    <li><strong>Perguntas de pesquisa/discussão em grupo</strong> ("pesquise e comente com os colegas", rotinas de pensamento) — são atividades orais/coletivas, conduzidas pelo professor, não preenchimento individual.</li>
+    <li><strong>Questão do QR Code (p.130)</strong> e <strong>produção da carta (Missão 3, p.143-147)</strong> — já vêm com roteiro de perguntas bem estruturado no próprio livro (a, b, c, d, e), o que já cumpre a função de "andaime" passo a passo.</li>
+  </ul>
+
+  <div class="nota">💡 Este é o primeiro material de Língua Portuguesa no modelo Cecília — como a psicopedagoga ainda não passou um modelo específico para essa disciplina (só para Matemática), os tipos de cartão abaixo foram desenhados a partir dos mesmos princípios (organizar, reduzir sobrecarga, tornar visível), adaptados ao tipo de tarefa de leitura/interpretação. Vale validar com ela antes do uso contínuo.</div>
+</div>
+
+<div id="folhas"></div>
+
+<script>
+const atividades = [
+  { ref: "Questão 1 · Página 126 — Finalidade do boleto bancário",
+    tipo: "alternativas", multipla: true,
+    opcoes: ["o pagamento de um serviço","o pagamento de um produto","a reclamação de um problema","as informações de uma conta bancária"] },
+
+  { ref: "Questão 3 · Páginas 126-127 — A quem se refere cada parte do boleto",
+    tipo: "alternativas-partes",
+    partes: ["a) Trecho com local de pagamento", "b) Trecho com beneficiário/endereço", "c) Trecho com o pagador"],
+    opcoesPorParte: [
+      ["Instituição bancária","Empresa fornecedora do produto ou serviço","Consumidor que comprou o produto ou contratou o serviço"],
+      ["Instituição bancária","Empresa fornecedora do produto ou serviço","Consumidor que comprou o produto ou contratou o serviço"],
+      ["Instituição bancária","Empresa fornecedora do produto ou serviço","Consumidor que comprou o produto ou contratou o serviço"]
+    ] },
+
+  { ref: "Questão 6 · Página 127 — Finalidade da conta de consumo",
+    tipo: "alternativas", multipla: true,
+    opcoes: ["o pagamento de um serviço","o pagamento de um produto","a reclamação de um problema","a cobrança de consumo"] },
+
+  { ref: "Questão 7 · Página 128 — Interpretando a conta de consumo",
+    tipo: "alternativas-partes",
+    partes: ["a) O número da instalação indica:", "b) Mês de referência refere-se ao:", "c) Endereço e cliente referem-se, respectivamente, a:"],
+    opcoesPorParte: [
+      ["o valor da conta","o número da conta","a data de vencimento da conta","o registro do consumidor"],
+      ["mês para o pagamento da conta","mês do consumo registrado na conta","mês de nascimento do consumidor","mês de contratação do serviço"],
+      ["endereço da empresa fornecedora e ao consumidor","endereço onde foi realizado o consumo e ao fornecedor","endereço da empresa fornecedora e ao fornecedor","endereço onde foi realizado o consumo e ao consumidor"]
+    ] },
+
+  { ref: "Questão 8 · Página 128 — Localize a informação na conta de consumo",
+    tipo: "instrucao",
+    texto: "Circule, no trecho da conta de consumo (atividade 7), a informação que identifica a empresa fornecedora." },
+
+  { ref: "Questão 10 · Página 129 — O que esse recorte apresenta?",
+    tipo: "alternativas",
+    opcoes: ["Detalhamento dos custos da energia elétrica.","Detalhamento dos serviços prestados.","Detalhamento do consumo e o cálculo da tarifa."] },
+
+  { ref: "Questão 1 · Página 131 — Partes da carta pessoal de reclamação",
+    tipo: "cores",
+    legendas: [
+      { cor: "#58b6d9", label: "Elementos iguais às cartas comuns: data e local, saudação, despedida e assinatura" },
+      { cor: "#f0c93c", label: "Parte em que o consumidor apresenta o problema" },
+      { cor: "#6cbf7a", label: "Parte em que o consumidor pede providências para a reclamação" }
+    ] },
+
+  { ref: "Questão 1 · Página 133 · Para Praticar — Campos do boleto bancário",
+    tipo: "pareamento",
+    itens: ["Informações do consumidor","Informações do fornecedor","Dados de pagamento","Código de barras","Orientações/informações gerais","Nome e marca do banco"] },
+
+  { ref: "Questão 2 · Página 133 · Para Praticar — Verdadeiro ou Falso",
+    tipo: "vf",
+    itens: [
+      "As contas não apresentam informações detalhadas do consumo, como os boletos.",
+      "As contas não são mediadas por bancos, como os boletos.",
+      "As contas e os boletos identificam o cliente e a empresa fornecedora.",
+      "Os boletos não têm informações sobre o produto/serviço fornecido.",
+      "As contas e os boletos têm datas de vencimento indefinidas."
+    ] },
+
+  { ref: "Questão 3 · Página 134 · Para Praticar — Legenda da silhueta da carta",
+    tipo: "completar-legenda",
+    banco: ["Despedida e assinatura","Apresentação do cliente/produto","Data e local","Informação sobre o problema","Saudação","Pedido de solução"],
+    numItens: 6 },
+];
+
+// ---------- Funções de renderização por tipo ----------
+
+function renderAlternativas(a) {
+  let html = `<div class="card card-verde"><h4>Marque a(s) alternativa(s) correta(s)</h4>`;
+  a.opcoes.forEach(op => {
+    html += `<div class="opcao-grande"><span class="checkbox-grande"></span>${op}</div>`;
+  });
+  html += `</div>`;
+  return html;
+}
+
+function renderAlternativasPartes(a) {
+  let html = `<div class="card card-verde"><h4>Marque a alternativa correta em cada parte</h4>`;
+  a.partes.forEach((parte, i) => {
+    html += `<div class="subparte-titulo">${parte}</div>`;
+    a.opcoesPorParte[i].forEach(op => {
+      html += `<div class="opcao-grande"><span class="checkbox-grande"></span>${op}</div>`;
+    });
+  });
+  html += `</div>`;
+  return html;
+}
+
+function renderInstrucao(a) {
+  return `<div class="card card-azul"><h4>O que fazer</h4><div class="instrucao-destaque">${a.texto}</div></div>`;
+}
+
+function renderCores(a) {
+  let html = `<div class="card card-amarelo"><h4>Marque cada parte da carta com a cor indicada</h4>`;
+  a.legendas.forEach(l => {
+    html += `<div class="cor-legenda"><span class="cor-swatch" style="background:${l.cor}"></span>${l.label}</div>`;
+  });
+  html += `</div>`;
+  return html;
+}
+
+function renderPareamento(a) {
+  let html = `<div class="card card-roxo"><h4>Escreva o número de cada informação no campo correspondente do boleto (ou vice-versa)</h4>`;
+  a.itens.forEach((item, i) => {
+    html += `<div class="linha-numerada"><span class="num">${i+1}.</span>${item} <span style="flex:0 0 60px; border:2px solid #b986d6; border-radius:8px; height:26px; background:white; margin-left:8px;"></span></div>`;
+  });
+  html += `</div>`;
+  return html;
+}
+
+function renderVF(a) {
+  let html = `<div class="card card-amarelo"><h4>Marque V (Verdadeiro) ou F (Falso)</h4>`;
+  a.itens.forEach(item => {
+    html += `<div class="vf-linha"><span>${item}</span><span class="vf-opcoes"><label><span class="checkbox-grande" style="width:16px;height:16px;"></span>V</label><label><span class="checkbox-grande" style="width:16px;height:16px;"></span>F</label></span></div>`;
+  });
+  html += `</div>`;
+  return html;
+}
+
+function renderCompletarLegenda(a) {
+  let html = `<div class="card card-roxo"><h4>Banco de palavras — use cada uma só uma vez</h4>
+    <div class="banco-palavras">`;
+  a.banco.forEach(p => html += `<span class="palavra-chip">${p}</span>`);
+  html += `</div><h4>Complete a legenda</h4>`;
+  for (let i = 1; i <= a.numItens; i++) {
+    html += `<div class="linha-numerada"><span class="num">${i}.</span><span class="linha"></span></div>`;
+  }
+  html += `</div>`;
+  return html;
+}
+
+const renderers = {
+  "alternativas": renderAlternativas,
+  "alternativas-partes": renderAlternativasPartes,
+  "instrucao": renderInstrucao,
+  "cores": renderCores,
+  "pareamento": renderPareamento,
+  "vf": renderVF,
+  "completar-legenda": renderCompletarLegenda,
+};
+
+function gerarFolha(a) {
+  return `
+  <div class="folha">
+    <div class="cabecalho">
+      <h1>✅ FAÇA ASSIM</h1>
+      <div class="info">LÍNGUA PORTUGUESA</div>
+    </div>
+    <div class="ref">${a.ref}</div>
+    ${renderers[a.tipo](a)}
+  </div>`;
+}
+
+document.getElementById('folhas').innerHTML = atividades.map(gerarFolha).join('');
+</script>
+
+</body>
+</html>
