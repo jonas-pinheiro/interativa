@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Missão Água Limpa — Minecraft Education</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Atkinson+Hyperlegible:wght@400;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#131C24; --ink-soft:#425765; --paper:#EDF2F3; --card:#fff;
+  --water:#1B7A94; --water-deep:#0C4657; --water-pale:#D9EBF0;
+  --mud:#9C6B2F; --line:#C6D5D9;
+  --disp:"Bricolage Grotesque",system-ui,sans-serif;
+  --body:"Atkinson Hyperlegible",system-ui,sans-serif;
+  --mono:"Space Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:820px;margin:0 auto;padding:0 22px}
+h1,h2,h3,h4{font-family:var(--disp);font-weight:800;line-height:1.06;letter-spacing:-.02em;margin:0}
+.eyebrow{font-family:var(--mono);font-size:.68rem;letter-spacing:.19em;text-transform:uppercase;margin:0 0 14px;color:var(--water-deep)}
+
+.hero{background:linear-gradient(176deg,#8E6430 0%,#4A7181 55%,#0C4657 100%);color:#fff;padding:62px 0 54px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:0;opacity:.15;pointer-events:none;
+  background-image:linear-gradient(90deg,rgba(255,255,255,.5) 1px,transparent 1px),linear-gradient(rgba(255,255,255,.5) 1px,transparent 1px);
+  background-size:34px 34px;mask-image:linear-gradient(180deg,rgba(0,0,0,.9),transparent 75%)}
+.hero .wrap{position:relative;z-index:1}
+.hero .eyebrow{color:#F2DCB9}
+.hero h1{font-size:clamp(2.5rem,8vw,4.4rem)}
+.hero h1 em{font-style:normal;color:#8FD9E8}
+.hero p{max-width:46ch;font-size:1.1rem;color:#E2EDF0;margin:20px 0 0}
+
+section{padding:50px 0 0}
+section h2{font-size:clamp(1.5rem,4vw,2rem);margin-bottom:8px}
+.rule{width:50px;height:3px;background:var(--ink);margin-bottom:16px}
+.sub{color:var(--ink-soft);margin:0 0 24px;max-width:60ch}
+
+.card{background:var(--card);border:1.5px solid var(--line);padding:20px 22px;margin-bottom:14px}
+.card h3{font-size:1.08rem;margin-bottom:6px}
+.card p{margin:0}
+
+.stair{list-style:none;padding:0;margin:0;counter-reset:s}
+.stair li{counter-increment:s;position:relative;background:var(--card);border:1.5px solid var(--line);border-left:7px solid var(--water);padding:16px 20px 16px 58px;margin-bottom:9px}
+.stair li::before{content:counter(s,decimal-leading-zero);position:absolute;left:17px;top:16px;font-family:var(--mono);font-weight:700;color:var(--water)}
+.stair h4{font-size:1.04rem;margin-bottom:3px}
+.stair p{margin:0;color:var(--ink-soft);font-size:.96rem}
+.stair p.blk{margin-top:7px;font-family:var(--mono);font-size:.76rem;color:var(--water-deep);background:var(--water-pale);display:inline-block;padding:4px 9px}
+@media(min-width:740px){
+  .stair li:nth-child(2){margin-left:24px}
+  .stair li:nth-child(3){margin-left:48px}
+  .stair li:nth-child(4){margin-left:72px}
+  .stair li:nth-child(5){margin-left:96px}
+  .stair li:nth-child(6){margin-left:120px}
+}
+
+.trio{display:grid;gap:12px;grid-template-columns:1fr}
+@media(min-width:720px){.trio{grid-template-columns:repeat(3,1fr)}}
+.trio .who{background:var(--card);border:1.5px solid var(--line);border-top:6px solid var(--mud);padding:18px 18px 20px}
+.trio .who .tag{font-family:var(--mono);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mud);display:block;margin-bottom:7px}
+.trio .who h4{font-size:1rem;margin-bottom:6px}
+.trio .who p{margin:0;font-size:.93rem;color:var(--ink-soft)}
+
+ul.plain{list-style:none;padding:0;margin:0;background:var(--card);border:1.5px solid var(--line)}
+ul.plain li{padding:13px 20px 13px 44px;position:relative;border-bottom:1px solid var(--line)}
+ul.plain li:last-child{border-bottom:0}
+ul.plain li::before{content:"";position:absolute;left:19px;top:20px;width:11px;height:11px;background:var(--water)}
+
+.tbl-scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:460px;background:#fff;font-size:.93rem}
+th,td{border:1px solid var(--line);padding:9px 12px;text-align:left}
+thead th{background:var(--ink);color:#fff;font-family:var(--mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700}
+td.n{font-family:var(--mono);font-weight:700;color:var(--water-deep);white-space:nowrap}
+
+.tip{background:var(--water-deep);color:#fff;padding:22px}
+.tip h3{color:#8FD9E8;font-size:1rem;margin-bottom:8px}
+.tip p{margin:0;color:#D6E7EC}
+.tip .big{font-family:var(--mono);font-weight:700;font-size:1.1rem;color:#fff;display:block;margin-bottom:8px}
+
+a{color:var(--water-deep);text-underline-offset:3px}
+footer{margin-top:56px;background:var(--ink);color:#B9CBD2;padding:26px 0;font-size:.9rem}
+footer strong{color:#fff}
+@media print{
+  body{background:#fff;font-size:11.5pt}
+  .hero{background:#0C4657!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;padding:30px 0}
+  .hero::after{display:none}
+  .stair li{margin-left:0!important}
+  section,.card,table,.trio{break-inside:avoid}
+  a::after{content:" (" attr(href) ")";font-size:8pt}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Minecraft Education · em trios</p>
+    <h1>Missão:<br>água <em>limpa</em></h1>
+    <p>A água do rio é barrenta e cheia de micróbios. A que sai da sua torneira, não. Alguma coisa acontece no meio do caminho — e vocês vão construir essa coisa.</p>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <div class="rule"></div>
+    <h2>O que vocês vão fazer</h2>
+    <p class="sub">Construir uma Estação de Tratamento de Água no Minecraft, com as 6 etapas na ordem certa, e depois levar a turma para uma visita guiada explicando o que acontece em cada uma.</p>
+    <div class="card">
+      <h3>A regra que muda tudo</h3>
+      <p>A água tem que <strong>descer sozinha</strong>, da captação até o reservatório, sem balde e sem pular etapa. É assim que funciona de verdade: a estação é construída em desnível para a água correr por gravidade. Se a sua água empaca no meio, alguma coisa no projeto está errada.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="rule"></div>
+    <h2>Como funciona o tratamento</h2>
+    <p class="sub">Cada etapa tira um tipo diferente de sujeira. Nenhuma delas dá conta sozinha — por isso são seis.</p>
+    <ul class="stair">
+      <li>
+        <h4>Captação</h4>
+        <p>A bomba puxa a água do rio. É o ponto mais alto da estação. Essa água suja tem nome: <strong>água bruta</strong>.</p>
+        <p class="blk">blocos: água, pedra, cerca</p>
+      </li>
+      <li>
+        <h4>Mistura e floculação</h4>
+        <p>Entra um produto químico que faz as partículas de sujeira grudarem umas nas outras, formando pedaços maiores e pesados: os <strong>flocos</strong>. Sozinha, a sujeira é leve demais e ficaria boiando pra sempre.</p>
+        <p class="blk">blocos: vidro colorido, pistões, funil</p>
+      </li>
+      <li>
+        <h4>Decantação</h4>
+        <p>A água fica parada por horas. Como os flocos ficaram pesados, eles afundam e viram uma camada de lama no fundo — o <strong>lodo</strong>. A água limpa fica por cima e segue adiante. É o maior tanque da estação: quanto mais tempo parada, mais sujeira desce.</p>
+        <p class="blk">blocos: fundo de argila ou terra (o lodo)</p>
+      </li>
+      <li>
+        <h4>Filtração</h4>
+        <p>A água atravessa camadas de <strong>cascalho, areia e carvão</strong> — os mesmos materiais de verdade. Elas seguram a sujeira miudinha que sobrou. Daqui a água já sai transparente.</p>
+        <p class="blk">blocos: camadas de cascalho, areia e bloco de carvão</p>
+      </li>
+      <li>
+        <h4>Cloração</h4>
+        <p>Entra cloro, que mata os micróbios causadores de doença. Eles são invisíveis: a água podia estar transparente e ainda assim fazer mal. <strong>É aqui que água limpa vira água potável.</strong></p>
+        <p class="blk">blocos: vidro azul-claro, tanque pequeno e fechado</p>
+      </li>
+      <li>
+        <h4>Reservatório</h4>
+        <p>A água tratada fica guardada no alto, esperando alguém abrir a torneira. Fica elevado de propósito, para descer sozinha até as casas sem gastar energia.</p>
+        <p class="blk">blocos: tanque fechado sobre uma torre</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="rule"></div>
+    <h2>Dividindo o trio</h2>
+    <p class="sub">Duas etapas para cada um. Constrói e explica as suas na hora da visita.</p>
+    <div class="trio">
+      <div class="who">
+        <span class="tag">Pessoa 1</span>
+        <h4>Captação + floculação</h4>
+        <p>A parte onde a água entra e a sujeira é preparada para descer.</p>
+      </div>
+      <div class="who">
+        <span class="tag">Pessoa 2</span>
+        <h4>Decantação + filtração</h4>
+        <p>A parte onde a sujeira sai de verdade. Aqui a água fica transparente.</p>
+      </div>
+      <div class="who">
+        <span class="tag">Pessoa 3</span>
+        <h4>Cloração + reservatório</h4>
+        <p>A parte onde a água vira potável e é guardada até chegar nas casas.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="rule"></div>
+    <h2>Tamanho de cada tanque</h2>
+    <p class="sub">No Minecraft, um bloco de água equivale a mil litros. Usem pelo menos estes tamanhos — o formato é escolha de vocês.</p>
+    <div class="tbl-scroll">
+      <table>
+        <thead><tr><th>Etapa</th><th>Blocos de água</th><th>Por que esse tamanho</th></tr></thead>
+        <tbody>
+          <tr><td>Captação</td><td class="n">12</td><td>A água só passa por aqui, não fica parada.</td></tr>
+          <tr><td>Mistura e floculação</td><td class="n">18</td><td>Só o tempo de misturar bem o produto.</td></tr>
+          <tr><td>Decantação</td><td class="n">60</td><td>O maior de todos: a água precisa ficar horas parada.</td></tr>
+          <tr><td>Filtração</td><td class="n">36</td><td>Grande o bastante para caberem as três camadas.</td></tr>
+          <tr><td>Cloração</td><td class="n">8</td><td>O menor: o cloro age rápido.</td></tr>
+          <tr><td>Reservatório</td><td class="n">48</td><td>Tem que guardar água para a cidade inteira.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="color:var(--ink-soft);font-size:.94rem;margin-top:12px">Dica: para saber o formato, achem três números que multiplicados deem o total. Para 60 blocos serve <span style="font-family:var(--mono)">5×4×3</span>, <span style="font-family:var(--mono)">6×5×2</span> ou <span style="font-family:var(--mono)">10×3×2</span>. Contem só o espaço de dentro — parede não guarda água.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="rule"></div>
+    <h2>Antes de construir, pesquisem</h2>
+    <p class="sub">A Sanepar é quem trata a água da nossa cidade de verdade. Deem uma olhada nas etapas reais antes de decidir como a estação de vocês vai ser.</p>
+    <ul class="plain">
+      <li><a href="https://www.sanepar.com.br/o-caminho-das-aguas">O Caminho das Águas</a> — o percurso completo, do rio até a torneira.</li>
+      <li><a href="https://www.sanepar.com.br/tratamento-agua">Tratamento de Água</a> — o detalhe de cada etapa dentro da estação.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="rule"></div>
+    <h2>Na hora de mostrar</h2>
+    <p class="sub">Coloquem uma placa em cada etapa com o nome dela e uma frase explicando o que acontece ali, escrita com as palavras de vocês.</p>
+    <div class="tip">
+      <h3>Três perguntas para o trio conversar</h3>
+      <p class="big">Se acabar o cloro, a água transparente pode ser bebida?</p>
+      <p>E mais duas: por que o decantador precisa ser tão maior que os outros tanques? O que aconteceria se vocês invertessem a ordem e filtrassem antes de decantar? Se souberem responder essas três, vocês entenderam a estação inteira.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p><strong>Missão Água Limpa</strong> — Minecraft Education · trios · 6 etapas · a água desce sozinha.</p>
+  </div>
+</footer>
+
+</body>
+</html>
