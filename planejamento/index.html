@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Planejamento 2027 com IA – Tutorial</title>
+<style>
+:root{
+  --teal:#134F5C; --teal-2:#1d6b7b; --teal-soft:#D0E0E3; --ink:#1d2427; --muted:#5b676b;
+  --bg:#f6f8f8; --card:#ffffff; --line:#dfe6e7;
+  --orange:#F4B183; --orange-soft:#FCE4D6; --yellow:#FFF2CC; --accent:#C55A11;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;font-size:17px}
+a{color:var(--teal-2)}
+header.hero{background:var(--teal);color:#fff;padding:56px 20px 64px}
+.wrap{max-width:880px;margin:0 auto;padding:0 20px}
+.hero .kicker{font-size:14px;letter-spacing:.08em;text-transform:uppercase;opacity:.8;margin:0 0 10px}
+.hero h1{font-size:clamp(30px,5vw,44px);line-height:1.15;margin:0 0 14px}
+.hero p{font-size:19px;max-width:640px;margin:0 0 26px;opacity:.95}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:10px;font-weight:600;font-size:16px;text-decoration:none;cursor:pointer;border:2px solid transparent;font-family:inherit}
+.btn.primary{background:#fff;color:var(--teal)}
+.btn.primary:hover{background:var(--teal-soft)}
+.btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.6)}
+.btn.ghost:hover{background:rgba(255,255,255,.1)}
+.btn.dark{background:var(--teal);color:#fff}
+.btn.dark:hover{background:var(--teal-2)}
+.btn.line{background:#fff;color:var(--teal);border-color:var(--teal)}
+nav.toc{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+nav.toc .wrap{display:flex;gap:6px;overflow-x:auto;padding:10px 20px;scrollbar-width:none}
+nav.toc a{white-space:nowrap;text-decoration:none;font-size:14px;color:var(--muted);padding:6px 10px;border-radius:999px}
+nav.toc a:hover{background:var(--teal-soft);color:var(--teal)}
+main{padding:36px 0 60px}
+.notice{background:var(--orange-soft);border-left:5px solid var(--accent);border-radius:10px;padding:16px 20px;margin:0 0 28px}
+.notice strong{color:var(--accent)}
+section.step{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:28px 28px 22px;margin:0 0 22px}
+.step-head{display:flex;align-items:center;gap:14px;margin-bottom:8px}
+.num{flex:0 0 auto;width:40px;height:40px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-weight:700;font-size:18px}
+.step h2{margin:0;font-size:24px;line-height:1.25}
+.step h3{font-size:18px;margin:22px 0 6px}
+.step p,.step li{color:#2a3337}
+.step ul,.step ol{padding-left:22px}
+.step li{margin:4px 0}
+.tip{background:var(--teal-soft);border-radius:10px;padding:12px 16px;margin:16px 0;font-size:16px}
+.warn{background:var(--yellow);border-radius:10px;padding:12px 16px;margin:16px 0;font-size:16px}
+kbd{background:#eef2f2;border:1px solid #cdd7d8;border-bottom-width:2px;border-radius:5px;padding:1px 6px;font-size:14px;font-family:ui-monospace,Consolas,monospace}
+code{background:#eef2f2;border-radius:5px;padding:1px 5px;font-size:15px;font-family:ui-monospace,Consolas,monospace}
+table.legend{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px}
+table.legend th,table.legend td{border:1px solid #c9d3d4;padding:9px 12px;text-align:left;vertical-align:top}
+table.legend th{background:var(--teal-soft)}
+.sw{display:inline-block;width:18px;height:18px;border-radius:4px;border:1px solid #b9c4c5;vertical-align:-3px;margin-right:6px}
+.mock{overflow-x:auto;margin:14px 0}
+.mock table{border-collapse:collapse;font-size:14px;min-width:620px;width:100%}
+.mock th,.mock td{border:1px solid #b9c4c5;padding:7px 9px;text-align:left}
+.mock th{background:var(--teal-soft);font-weight:700}
+.mock .off td.c{background:var(--orange-soft);text-align:center;font-weight:700}
+.mock .prova td{background:var(--yellow)}
+.mock .per-o{color:var(--accent)}
+.prompt-box{position:relative;margin:14px 0}
+.prompt-box pre{background:#10272d;color:#e3eef0;border-radius:12px;padding:18px 18px;max-height:420px;overflow:auto;font-size:14px;line-height:1.55;white-space:pre-wrap;margin:0;font-family:ui-monospace,Consolas,monospace}
+.prompt-actions{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 4px}
+.checklist{list-style:none;padding-left:0}
+.checklist li{padding-left:30px;position:relative;margin:8px 0}
+.checklist li::before{content:"";position:absolute;left:0;top:4px;width:18px;height:18px;border:2px solid var(--teal);border-radius:4px}
+details{border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:10px 0;background:#fbfcfc}
+details summary{cursor:pointer;font-weight:600}
+details p{margin:10px 0 2px}
+.slack{background:#fff;border:2px dashed var(--teal);border-radius:14px;padding:22px 24px;margin:28px 0 0}
+.slack h2{margin:0 0 6px;font-size:22px}
+footer{color:var(--muted);font-size:14px;text-align:center;padding:24px 20px 40px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--teal);color:#fff;padding:10px 18px;border-radius:999px;font-size:15px;opacity:0;transition:.25s;pointer-events:none}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@media (max-width:600px){section.step{padding:22px 18px 16px}.step h2{font-size:21px}body{font-size:16px}}
+@media print{nav.toc,.btns,.prompt-actions,.toast{display:none}header.hero{padding:20px}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="kicker">Colégio Interativa · Planejamento 2027</p>
+    <h1>Como montar seu planejamento 2027 com IA</h1>
+    <p>Passo a passo para preencher o modelo semanal com a ajuda do Claude, sem mexer no modelo original e com as datas do calendário 2027 já certas.</p>
+    <div class="btns">
+      <button class="btn primary" data-xlsx>⬇ Baixar o modelo (.xlsx)</button>
+      <button class="btn ghost" data-download>⬇ Baixar o prompt (.md)</button>
+      <a class="btn ghost" href="https://drive.google.com/drive/folders/1-RIyj-lKQE-k_GLINN8WTDhblQe0QSke" target="_blank" rel="noopener">📁 Abrir a pasta do modelo</a>
+    </div>
+  </div>
+</header>
+
+<nav class="toc"><div class="wrap">
+  <a href="#p1">1. Fazer a cópia</a>
+  <a href="#p2">2. Entender o modelo</a>
+  <a href="#p3">3. Separar materiais</a>
+  <a href="#p4">4. Preparar o prompt</a>
+  <a href="#p5">5. Usar no Claude</a>
+  <a href="#p6">6. Revisar</a>
+  <a href="#p7">7. Conferir e entregar</a>
+  <a href="#faq">Dúvidas</a>
+</div></nav>
+
+<main><div class="wrap">
+
+  <div class="notice">
+    <strong>⚠ Antes de tudo:</strong> o modelo fica bloqueado na pasta compartilhada. <strong>Nunca edite o arquivo original.</strong> Sempre faça uma cópia e trabalhe nela (passo 1).
+  </div>
+
+  <!-- 1 -->
+  <section class="step" id="p1">
+    <div class="step-head"><div class="num">1</div><h2>Faça a sua cópia do modelo</h2></div>
+    <ol>
+      <li>Abra a <a href="https://drive.google.com/drive/folders/1-RIyj-lKQE-k_GLINN8WTDhblQe0QSke" target="_blank" rel="noopener">pasta do Planejamento 2027 no Drive</a>.</li>
+      <li>Abra o arquivo <code>Modelo_Planejamento_2027_semanal</code>.</li>
+      <li>No menu, vá em <kbd>Arquivo</kbd> → <kbd>Fazer uma cópia</kbd>.</li>
+      <li>Dê um nome no formato <code>Planejamento_2027_Disciplina_Turma</code> (ex.: <code>Planejamento_2027_Química_1ªA</code>) e salve no <strong>seu</strong> Drive.</li>
+      <li>Para usar com a IA, baixe a sua cópia em Excel: <kbd>Arquivo</kbd> → <kbd>Fazer download</kbd> → <kbd>Microsoft Excel (.xlsx)</kbd>.</li>
+    </ol>
+    <div class="tip">⚡ Atalho: se preferir, use o botão <strong>Baixar o modelo (.xlsx)</strong> no topo desta página. Ele baixa uma cópia do modelo direto no seu computador, pronta para usar com a IA (passos 3 a 5).</div>
+    <div class="tip">💡 Se o arquivo abrir como "somente leitura", está certo: é o original. A cópia que você fez é a sua, e nela dá para editar à vontade.</div>
+  </section>
+
+  <!-- 2 -->
+  <section class="step" id="p2">
+    <div class="step-head"><div class="num">2</div><h2>Entenda como o modelo está organizado</h2></div>
+    <p>O modelo tem três abas:</p>
+    <ul>
+      <li><strong>Instruções</strong>: o resumo deste tutorial, dentro da própria planilha.</li>
+      <li><strong>EM</strong>: para turmas do Ensino Médio.</li>
+      <li><strong>EFAF</strong>: para turmas do Fundamental Anos Finais.</li>
+    </ul>
+    <p>Os calendários do EM e do EFAF são diferentes, então as semanas das duas abas também são. Use só a aba do seu nível. Se você tiver turmas com planejamentos diferentes, duplique a aba: clique com o botão direito nela → <kbd>Duplicar</kbd> (ou <kbd>Mover ou copiar</kbd> → <kbd>Criar uma cópia</kbd> no Excel).</p>
+
+    <h3>Cada linha é uma semana, não uma aula</h3>
+    <p>Os objetivos e o conteúdo valem para a semana inteira, de segunda a sexta. Isso dá margem de manobra: se você perder uma aula, ajusta dentro da semana sem desmontar o planejamento. O planejamento também <strong>não depende do dia da semana</strong> em que você dá aula.</p>
+
+    <div class="mock">
+      <table>
+        <tr><th>Trim</th><th>Semana</th><th>Período</th><th>Tópico</th><th>Subtópicos</th><th>Objetivos</th><th>Ativ. Avaliativa</th></tr>
+        <tr><td>1º</td><td>1</td><td>01/02 a 05/02</td><td><em>você preenche</em></td><td><em>…</em></td><td><em>…</em></td><td><em>…</em></td></tr>
+        <tr><td></td><td>2</td><td class="per-o">11/02 a 12/02</td><td><em>você preenche</em></td><td><em>…</em></td><td><em>…</em></td><td><em>…</em></td></tr>
+        <tr class="prova"><td></td><td>10</td><td>05/04 a 09/04</td><td><strong>SEMANA DE PROVA – sem conteúdo novo</strong></td><td></td><td></td><td>Sem atividade avaliativa</td></tr>
+        <tr class="off"><td>2º</td><td>22</td><td>28/06 a 02/07</td><td class="c" colspan="4">SEM AULA – GINCANA</td></tr>
+      </table>
+    </div>
+
+    <h3>O que cada coluna significa</h3>
+    <table class="legend">
+      <tr><th>Coluna</th><th>O que é</th><th>Quem preenche</th></tr>
+      <tr><td>Trim e Semana</td><td>Trimestre e número da semana no ano (1 a 46).</td><td>Já vem pronto</td></tr>
+      <tr><td>Período</td><td>Os dias letivos da semana. Os dias sem aula nas pontas já foram cortados (feriado, recesso, Semana Pedagógica, Recuperação Final, férias). Ex.: se segunda é recesso e terça é feriado, a semana aparece como <code>03/11 a 05/11</code>.</td><td>Já vem pronto</td></tr>
+      <tr><td>Tópico</td><td>O grande tema da semana (capítulo ou unidade).</td><td>Você</td></tr>
+      <tr><td>Subtópicos</td><td>O que será trabalhado dentro do tema.</td><td>Você</td></tr>
+      <tr><td>Objetivos de Aprendizagem</td><td>O que o aluno deve conseguir fazer. Frases curtas que começam com verbo no infinitivo: <em>Identificar, Calcular, Explicar, Analisar…</em></td><td>Você</td></tr>
+      <tr><td>Em caso de Ativ. Avaliativa</td><td>Se houver, diga o que o aluno fará e o que será avaliado. Se não houver, escreva <em>Não se aplica</em>.</td><td>Você</td></tr>
+    </table>
+
+    <h3>Cores e marcações (já feitas a partir do calendário 2027)</h3>
+    <table class="legend">
+      <tr><th>Marcação</th><th>O que significa</th></tr>
+      <tr><td><span class="sw" style="background:var(--orange-soft)"></span><strong>SEM AULA</strong></td><td>Semana inteira sem aula, para todas as turmas: Gincana (28/06 a 02/07), Recesso (05 a 09/07), Semana Pedagógica (12 a 16/07), Pré-FITEC (27/09 a 01/10), Aulas Revisionais para a Rec. Final (15 a 19/11), FITEC (29/11 a 03/12) e URBAN (06 a 10/12). Não planeje nada nelas.</td></tr>
+      <tr><td><span class="sw" style="background:var(--yellow)"></span><strong>SEMANA DE PROVA</strong></td><td>Só no EFAF: 05 a 09/04, 09 a 13/08 e 25 a 29/10. Tem aula, mas <strong>sem conteúdo novo e sem atividade avaliativa</strong>. Use para retomada e exercícios.</td></tr>
+      <tr><td><span class="sw" style="background:#fff;border-color:var(--accent)"></span><span style="color:var(--accent);font-weight:600">Período em laranja</span></td><td>Tem um comentário: passe o mouse sobre a data (ou toque nela, no celular) para ver o que acontece naquela semana. Pode ser feriado no meio da semana, 2ª chamada, RT, provas, simulados ou dia letivo com evento a confirmar (COC, Terra Parque, Dia do Adolescente).</td></tr>
+    </table>
+    <div class="tip">💡 2ª chamada e RT (que acontece em contraturno) <strong>não</strong> tiram aula. A Recuperação Final tira.</div>
+  </section>
+
+  <!-- 3 -->
+  <section class="step" id="p3">
+    <div class="step-head"><div class="num">3</div><h2>Separe os materiais</h2></div>
+    <p>Junte em uma pasta no seu computador:</p>
+    <ul>
+      <li><strong>Obrigatório:</strong> a sua cópia do modelo em <code>.xlsx</code> (passo 1).</li>
+      <li><strong>Obrigatório:</strong> a capitulação / conteúdo programático 2027 da sua disciplina (PDF do material, lista de capítulos etc.).</li>
+      <li><strong>Recomendado:</strong> o seu plano de ensino ou o planejamento de 2026. Isso ajuda a IA a manter o seu jeito de trabalhar.</li>
+      <li><strong>Opcional:</strong> relatórios de desempenho (Geekie, ENEM, simulados) se quiser reforçar pontos fracos da turma.</li>
+    </ul>
+    <p>E tenha em mente:</p>
+    <ul>
+      <li>Quantas aulas por semana a turma tem.</li>
+      <li>O que a turma já viu no ano anterior (principalmente se o material mudou).</li>
+      <li>Práticas, projetos ou avaliações que você quer manter.</li>
+    </ul>
+  </section>
+
+  <!-- 4 -->
+  <section class="step" id="p4">
+    <div class="step-head"><div class="num">4</div><h2>Prepare o prompt</h2></div>
+    <p>O prompt abaixo já explica para a IA como o modelo funciona e o que ela pode e não pode mexer. Você só troca o que está entre <code>[colchetes]</code>: disciplina, turma, nível (EM ou EFAF), aulas por semana e observações da turma.</p>
+    <div class="prompt-actions">
+      <button class="btn dark" data-copy>📋 Copiar o prompt</button>
+      <button class="btn line" data-download>⬇ Baixar o prompt (.md)</button>
+    </div>
+    <div class="prompt-box"><pre id="prompt"></pre></div>
+    <div class="warn">✏️ Não apague as partes "COMO O MODELO FUNCIONA" e "REGRAS". São elas que impedem a IA de mudar datas, cores ou as semanas sem aula.</div>
+  </section>
+
+  <!-- 5 -->
+  <section class="step" id="p5">
+    <div class="step-head"><div class="num">5</div><h2>Use no Claude</h2></div>
+    <ol>
+      <li>Abra o <a href="https://claude.ai" target="_blank" rel="noopener">claude.ai</a> e comece uma <strong>conversa nova</strong>.</li>
+      <li>Anexe os arquivos do passo 3: clique no <kbd>+</kbd> (ou arraste os arquivos para a caixa de mensagem).</li>
+      <li>Cole o prompt já com os seus dados preenchidos e envie.</li>
+      <li>Espere a IA ler os arquivos. Ela vai te mostrar um <strong>resumo</strong> antes de gerar a planilha.</li>
+    </ol>
+    <div class="tip">💡 Se você tem várias turmas ou disciplinas, faça uma conversa para cada uma. Fica mais organizado e a IA erra menos.</div>
+  </section>
+
+  <!-- 6 -->
+  <section class="step" id="p6">
+    <div class="step-head"><div class="num">6</div><h2>Revise o resumo antes de aprovar</h2></div>
+    <p>O prompt pede que a IA mostre primeiro quantas semanas com aula tem cada trimestre e quais capítulos caíram em cada um. Esse é o momento de ajustar. Exemplos de pedidos:</p>
+    <ul>
+      <li>"Passe o capítulo 5 para o 2º trimestre."</li>
+      <li>"Quero a prática de densidade na semana 12."</li>
+      <li>"A turma já viu o capítulo 2, pode ir mais rápido nele."</li>
+      <li>"Deixe a última semana do trimestre para revisão."</li>
+    </ul>
+    <p>Se a IA disser que faltaram semanas, ela vai listar o que não coube. Decida você o que juntar ou cortar. Quando estiver bom, responda <strong>"ok, pode gerar"</strong>.</p>
+  </section>
+
+  <!-- 7 -->
+  <section class="step" id="p7">
+    <div class="step-head"><div class="num">7</div><h2>Confira e entregue</h2></div>
+    <p>Baixe o arquivo que a IA gerou e abra no Excel ou no Google Planilhas. Antes de entregar, confira:</p>
+    <ul class="checklist">
+      <li>As colunas Trim, Semana e Período estão iguais às do modelo.</li>
+      <li>As semanas "SEM AULA" continuam vazias e em laranja.</li>
+      <li>No EFAF, as semanas de prova não têm conteúdo novo nem avaliação.</li>
+      <li>Os comentários das datas em laranja continuam lá.</li>
+      <li>Nenhuma atividade avaliativa caiu numa semana muito curta ou cheia de eventos.</li>
+      <li>Os conteúdos seguem a ordem do material e fecham dentro do ano.</li>
+      <li>A linha 2 tem a sua turma, disciplina e nome.</li>
+    </ul>
+    <p>Se algo estiver errado, peça na mesma conversa: <em>"A semana 22 é SEM AULA, retire o conteúdo dela."</em> Depois, suba o arquivo final no local combinado com a coordenação.</p>
+  </section>
+
+  <!-- FAQ -->
+  <section class="step" id="faq">
+    <div class="step-head"><div class="num">?</div><h2>Dúvidas frequentes</h2></div>
+    <details><summary>Preciso pagar para usar o Claude?</summary><p>A versão gratuita costuma dar conta, mas tem limite de uso e de tamanho de arquivo. Se a conversa travar ou ficar longa demais, comece uma nova só com os arquivos essenciais.</p></details>
+    <details><summary>A IA mudou as datas ou apagou uma semana. E agora?</summary><p>Peça para ela corrigir citando a regra: "Não altere as colunas Trim, Semana e Período; use exatamente as do modelo." Se não resolver, comece uma conversa nova com o modelo original.</p></details>
+    <details><summary>Dou aula em um dia que caiu feriado. O planejamento muda?</summary><p>Não. O planejamento é semanal de propósito: ajuste o ritmo dentro da semana ou na seguinte. O comentário no período mostra os feriados que caem no meio da semana.</p></details>
+    <details><summary>Tenho duas turmas da mesma série com o mesmo planejamento.</summary><p>Faça um só e indique as duas turmas na linha 2. Se forem diferentes, duplique a aba e faça uma por turma.</p></details>
+    <details><summary>Posso preencher sem IA?</summary><p>Claro. O modelo funciona igual: preencha só Tópico, Subtópicos, Objetivos e Atividade Avaliativa em cada semana com aula.</p></details>
+    <details><summary>O calendário pode mudar?</summary><p>Sim, ele está na Versão 1. Se mudar, o modelo será atualizado e o aviso sai no Slack.</p></details>
+  </section>
+
+  <div class="slack">
+    <h2>💬 Dúvidas? Fale no Slack</h2>
+    <p style="margin:0">Avisos de atualização do modelo e do calendário saem por lá. Se travar em algum passo, mande a sua dúvida no Slack.</p>
+  </div>
+
+</div></main>
+
+<footer>Colégio Interativa · Planejamento 2027 · Modelo semanal baseado no Calendário 2027 (Versão 1)</footer>
+<div class="toast" id="toast">Copiado!</div>
+
+<script>
+const MD = "# Prompt – Planejamento 2027 com IA\n\nCole o texto abaixo no Claude e anexe os arquivos. Troque só o que está entre [colchetes].\n\n---\n\nVou te enviar o modelo de planejamento 2027 do colégio (Modelo_Planejamento_2027_semanal.xlsx) e o material da minha disciplina. Quero que você preencha o MEU planejamento dentro desse modelo.\n\n## MEUS DADOS\n\n- Disciplina: [ex.: Química]\n- Turma(s): [ex.: 1ª série A e B]\n- Nível: [EM ou EFAF]\n- Aulas por semana: [ex.: 2]\n- Observações da turma (opcional): [ex.: conteúdos que a turma já viu no ano passado, dificuldades, projetos fixos, práticas que quero manter]\n\n## ARQUIVOS QUE ESTOU ENVIANDO\n\n1. O modelo de planejamento 2027 (.xlsx)\n2. A capitulação/conteúdo programático 2027 da minha disciplina\n3. [Opcional: meu plano de ensino, o planejamento de 2026 ou outro material de referência]\n\n## COMO O MODELO FUNCIONA (leia a aba \"Instruções\" antes de tudo)\n\n- Cada linha é uma SEMANA, não uma aula. O conteúdo e os objetivos valem para a semana inteira.\n- Use a aba [EM ou EFAF] e ignore a outra. Se eu tiver mais de uma turma com planejamentos diferentes, duplique a aba e renomeie com o nome da turma.\n- As colunas Trim, Semana e Período já estão prontas e corretas segundo o calendário 2027. NÃO altere nenhuma delas.\n- Linhas \"SEM AULA\" (laranja): não coloque conteúdo e não mexa nelas.\n- Linhas \"SEMANA DE PROVA\" (amarelo, só no EFAF): têm aula, mas sem conteúdo novo e sem atividade avaliativa. Preencha só com retomada/exercícios do trimestre.\n- Os períodos em laranja têm comentários com eventos do calendário (feriado no meio da semana, 2ª chamada, simulados etc.). Leve isso em conta: semana com feriado ou evento tem menos tempo útil.\n\n## O QUE VOCÊ DEVE FAZER\n\n1. Ler a capitulação e distribuir os conteúdos em ordem pelas semanas com aula de cada trimestre, considerando quantas aulas eu tenho por semana. Se a capitulação indicar número de aulas por capítulo, respeite a proporção.\n2. Preencher apenas a linha 2 (Turma, Disciplina, Prof) e as colunas Tópico, Subtópicos, Objetivos de Aprendizagem e \"Em caso de Ativ. Avaliativa. Descrição:\".\n   - Objetivos: frases curtas começando com verbo no infinitivo (Identificar, Calcular, Explicar, Analisar…).\n   - Atividade avaliativa: quando houver, descreva o que o aluno fará e o que será avaliado. Quando não houver, escreva \"Não se aplica\".\n   - Distribua as avaliações ao longo do trimestre, nunca em semana de prova e de preferência fora de semanas curtas.\n3. Se sobrarem semanas, use para retomada/exercícios. Se faltarem semanas, me diga quais conteúdos não couberam ANTES de cortar ou juntar qualquer coisa.\n4. Manter a formatação, as cores, as mesclagens e os comentários exatamente como estão no modelo.\n\n## REGRAS\n\n- Não invente colunas, não mude datas, não apague abas de instrução.\n- Se tiver qualquer dúvida sobre como distribuir algum conteúdo, me pergunte antes de aplicar.\n- Antes de gerar o arquivo, me mostre um resumo rápido: quantas semanas com aula por trimestre e quais capítulos ficaram em cada trimestre. Só gere depois do meu ok.\n\n## ENTREGA\n\nMe devolva o arquivo .xlsx preenchido, com o nome \"Planejamento_2027_[Disciplina]_[Turma].xlsx\".\n";
+document.getElementById('prompt').textContent = MD.split('\n---\n').slice(1).join('\n---\n').trim();
+function toast(t){const el=document.getElementById('toast');el.textContent=t;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),1800);}
+document.querySelectorAll('[data-download]').forEach(b=>b.addEventListener('click',()=>{
+  const blob=new Blob([MD],{type:'text/markdown;charset=utf-8'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='prompt-planejamento-2027.md';
+  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+  toast('Download iniciado');
+}));
+const XLSX_B64 = 'UEsDBBQAAAAIAOhTg11Gx01IlwAAAM0AAAAQAAAAZG9jUHJvcHMvYXBwLnhtbE2PTQvCMBBE/0ro3aS16EFiQdSj6Ml7TDc2kGSXZIX476WCH7cZhvdg9CUjQWYPRdQYUtk2EzNtlCp2gmiKRIJUY3CYo+EiMd8VOuctHNA+IiRWy7ZdK6gMaYRxQV9hM+gdUfDWsMc0nLzNWNCxOFYLQewxkmF/CyCUOBMketYgetnJlVb/4Gy5Qi5z7mX3Hj9dq9+B4QVQSwMEFAAAAAgA6FODXdGvnE/3AAAAKwIAABEAAABkb2NQcm9wcy9jb3JlLnhtbM2SwUoDMRCGX6XkvjtJllYI270onhQEC4q3kEzb4GYTkpFN3152bbeKPoDXmZ/v/wamNVGZkPAphYiJHOZV8f2QlYlbdiSKCiCbI3qd6xBxKL7fh+Q15TqkA0Rt3vUBQXK+AY+krSYNE7CKC5F1rTXKJNQU0hlvzYKPH6mfYdYA9uhxoAyiFsC6qTGeSt/CFTDBCJPPXwO0C3Ge/omdN8DOyZLdkhrHsR6bOSc5F/D6+PA8n1u5IZMeDLJVyU7RKeKWXZpfmtu73T3rJJebSsiKy51o1HqtuHibXH/4XYV9sG7v/odxMxk3Qombb8YXwa6FX3/RfQJQSwMEFAAAAAgA6FODXZlcnCMPBgAAnCcAABMAAAB4bC90aGVtZS90aGVtZTEueG1s7Vpdc5s4FH3Pr9BoZ/ZtazDg2GlIJ/5qd5u0mcTbnT5eYxnUCIkRchL/+x2B7SDA2O06m3Q3fghB0jn3nqsrXYR9+u4hZuiOyJQK7mP7jYXfnR2dwomKSEzQQ8x4egI+jpRKTlqtNIhIDOkbkRD+ELO5kDGo9I2QYWsm4Z7yMGattmV1WjFQjhGHmPj483xOA4ImmhKfHSG05h8xEhOuUt2WtQZM3gSZ5SIS5/3ZiNmtvb7L7tNlOmAS3QHz8T3lM3E/IQ8KIwapGjDpYyv74NaGo2WQnMIJU7soC3Tj7GPSFQgyD9smnQynGz577PaOh2Vv2oY3DfDRaDQY2WXrRTgEAeFlQUUKd9y1+yUPSqANTYMnA8uz3FqaqjfOdppev9/3enU0ToXG3U7TtTruebuOxq3QeA2x6Z8PBp06Gq9C09lOMz7uddxamk6BJmKU324n0VlbTjQDcgonc8E+NLN0LcvqlrLfROmWzbLbLMS54GrHSozhm5BjwZVhnYGiHKllQuYQEB8PIJ5KCo8eZKMIFIaU+oJ0e592C6WBpIny8R8JcFwY++svD+Nxe/g2uzrOW5T/Y+kGx+q7q+txfh04+fV8/LbJyAfgYclIvze0NXZw7FqZkfPBKDPS92xvF1laIvP63b7GumPP2YVVJWzH62d2j4e5yE7HGulr73zoNnKdS5gWuSY0Jin6RO7RtYiBN7pBpvIHoZMIqAGFSMTlzDAQIxUZiE9LYI2APjFn64ukfNaIeL/4Zui5ieRC0SbExyg2EJdCsL6Qzdo/ajeK2hc83OGXXBQB1wB3jW4NSrk1WiQRiSsrz8RExJByxYArCAknCuk+cUtIE/4rpcb8XNJAilTMFfpKUR9ocyAndKrq0R9oDAyWjb5PIjAievkF9QVrNDgkdyYEeAis0Qhhxiy8h4WCuFkVxKwIuQAVNQq5WcrAmLhUSeAhYQKNZiRNG8Gf5dKQ9BEY3ZFZl2wZmxCp6G0j5AKEKEKG4nYQQZw066I8KoJ+T2+FYICuhGr2T5hrWN8LRoHvzqgvlKgf3Jz+pGFUn4y6ZyHNElqpfboeUr5XPWR0KssqXuvhi6qH55I27wvlKrgT8B+tfUNY8CvCo9fS91r6XkvfSyp9O3ek7yx4ZnHLj5HrI+LjqTHedWicU8Zu1JKRi9Ssk6lgdDamjD225u0Z3+Y8m0QDJg1ZrVrsKZyEErJGJIX6i6roJoKE+NjGJQthaviyaUWJSH1sYbNru1PlcflrLspVPsgzX0OZfKAuxSwf51j1AzOha7sld1va360SHG36UDKc4+eSYeeMB9Jhe3vq2DJv36UjbymlmX44pBwBD31sd9q5OpQGwMhMp2kpydfp/PJyPI1gRlZJbu8XVds5dHZ0/3lyFHT0nOfScYgsLwpx9xVSvx6eOs2tXWmeVZqaoqFpeW0lYRzd+7jntT2MAkh8PGegMAriZObjVBdYYCH3caBkeZnUFqH9g18K/ZaIlgJv1Q3bGvYt5S6jTWSqhpBGOXE2qhxdxmtC1fZcPSVPG6vWU6twuvbPqiK/q8lwMp+TQNVmeaGrZDrvqdvvxUIReRPN7tGULeQ1zHzs5stxRlPl4/b6RvrYc1cr1aws9TtT+XuLmg0s/+aEJRGs6mp3+36T01VXxMb/8izUSH5sLsXoqWLn/Iuxa9irX2P3vLFb7R2EE2dWCUQAMZGA9ObgYyFVJEIJSUSDsRRc1UmUQiEGSgcAMf0NvY4MuSsVzrU/OX/FLKNhpK5piCQNfawiSciVWsX7+6za7drH+mwDWxmp7JDVWOgIJTXhmZI7wiZ6M+/oacIoWhen6r5r4LckbKnZ3Fun4fh/exZ19z2LHuLwY0hwD3mGc5vOcIUHsd5zqT3ww3x7z2lre0/4MJ+AipD+4+OAyoARXJGvn9cn4poECm1efCDl49+6q6190zj1sd2tqtK2tYmf5QT8mJI1Ymqn6GW+Hink2paDbTXXDiHkCXLNq0m1mvW9X6bptrp6kR1O48JbUN1Q+WWbfgKafiOBGpI5LJhKW6tW8qAkDNa/vblIVevsaMNwdvQ3UEsDBBQAAAAIAOhTg12C4cCEqgcAAKUWAAAYAAAAeGwvd29ya3NoZWV0cy9zaGVldDEueG1snVhtU+O6Dv4rmjDDlJnc5qWUlrZ0prBwXmaBDrB7P4tELeYkdtZ2Cvf8+jtyXuiykO70CzS2bMuPpEeSZy9K/2OeiCy85pk0Z96TtcUkCEzyRDmavipIvubZSukcrekrvQ5MoQlTtyjPgjgMT4IchfTmMze21POZKm0mJC01mDLPUf/vnDL1cuZFXjNwJ9ZPlgeC+azANd2T/VYsNayEfVBLXFM9F7R7piInaYSSoGl15i2iyXk0ZhEn8V3Qi9n6DeZJvfyhRfpVSDJnXuiBxcd7yiixlDpN+OqPSv3D4n+lLDKfGSfAh2BixYYuKMv4LA/Mj/rYN6144fbv5vwrB9ZSwyMaulDZf0Vqn868sQcprbDM7J16+ZNqAIa8X6Iy4/7CSyV77EFSGqvyem3kQS5k9R9fa2y25KM4/GRFXK+Ind7VQU7LL2hxPtPqBbSTZm0GJ80urX7efJawhMPACdozT0g2773V3nwmzHxm58uvi5vLvxfXlzcPtxCH8QgOD8ZxFE3hWqWUKTCUo8RsFtj5LOA1QTKfBVq9tDoMKh3i4891GDgdWMsPlbhQuQIFRYaSnjEnaRWQsYcHcTycgtJrlOJfTFWHEseVEsfh50ocV0qMPlGC7x2fTH8+w608r1eOP1MfU4RMyCeEw4N4MJhCmSPcX14vbhY+EEi+yGiq3DCWGfbh1oB6fCYrNsoAgYJESUuHB/EwnKYKCq3WGvMKACsSBRvMKIcCNQLWNgEhLQmNPij4URKkNV456nUr+1waixoUaGFzZ01YiQQ1FJqMAnQ6pWgR6BUt9jsgHu6GeLg3xMNuiG9/do4W0ZQKkilBqiAVfJEGG8odJhuVsEmOpy06Ff73BGUOK9ICUwWqBNq4jRMUGhxmfBCBZMhK3tuvsCRISVqt+KhCHx7Ex4NpoUVzbhd+JxV+w/Hn+J3sjd9JN37fDAECPiJcXleeYUudo2HgLqURUsF15bupUNDKXi2u3ktflTJ14GAGC6kMXAmJwjiXTjAjWQOthTKQUsUpprWXWJFmZI0PJG0zjKbGz4DF/LHSJIe8TDHvw5I1yFG4/dhfnTY+pGWRCbZypW0vqb4SlYOCR2XfDtUk2GsqucO1ZXbbkGbDJ6oQqKvBC80/+YSktqzAoy6Tjmrqiz836Whvk466TbrURDJ5Yj6ouCd2N2+wESYRRSY4FJhOVmSM0l13Ge+m8fEuGs9KiabjjNPdeJ3ujddpN14PWuRAcO/8bAJWi5yM1VQT9DCc5lTFdU0hUgFKBb2UIAKE45OjPvxds8imYpWcaZStIFJlusCNwt3BzzJ7Xr1Z+qmvEFPVYDRVqZoAB6ZAA1mdf9oruyB2U5wnmCmBQ7JQ0qKB5/ruK6Uxh0Rpi6ky0KtZ1AdNCXuZX2MMS0pxXQXSWiTowx0lZUEaWZdo2oQnE0gGBKsq7LVAc9SHy1fKi0xNwBAYWjPrNNm1PgcIbHWvaNrOtcq0ZsQCeQEHh4JwEERszHAYRFGnwaLd2S6K9jdYtMNZG/5JGM7y0b59Gx9u29IhJVgUmmQq/kVO+gQLKzYiRZ7YYCbQig1OGjfFnysIlwefVMlUiO06bNf5kJJJNG2wLjEUYFZKBSvUtTNQPWOoGamWp2rKlmsTdXWKD81+3k0zw5mpyESCXqc94t30xDJd/HSNOnnzvePhlLacmgT7uAPICs2Z7l02c5msS8PBb4T4YH+PGXR7zFfOAYbrngw1ymd02cC7v7yGxbevC2/SZti6bHwLcr/O8SplBEyd7Ptw36Zn+EPIhIOpF4+D8IQDKA7C0RGXnnd1NPbCIY+fVuP4CQlAL4oBITppli91Fbn/ufrr4fICevEoCE95oyiIQt7IwKLM0MAdbQS3kVwH1F7cxSe9iNWJToMocuo025/WBDAIovjIue+3u/PFDfTctaKQh/vQemdVdtK7+lxSht18/xv9SLR/QxLt6EjenAFz1NzGNc6wuFnAl0tY3t1+X3jQM5VlONdxsTeB1ojHPjg7RIMgHANBzBOMXng0Adt6Tl770Tt81Ibp2TnYB7zSB65HnRE1WZVz/0RAr6STKk0lYkc6Hf5GrO3fjEQ7upHtdLoVcRMo0Bh2qVyVnLbUo+bi1LVX7rau5mRb1LVvRSxsGzTct/1CTx/QkMQfJWUNhftVXms6GakgJ7FVxfgQHx5Eo3AKyRMy0D7cPfhcEW7Q+GBEXmYujavy56KAlaqbIqYSuRI6Rw29i9sLHx5Ia+S6/EdJPnzhzkvBIlUZmYSr+86iOTrZXQVG+3dC0Y5W6B0eQHD3wEWMsK5rZEfWaEst1dFb+rKCa56qd+xiHZbrvPvoN9LYqDuNXXGodZ0x/g3uGe+P73jXa8i7tPn2pHR5DQRd89xv9r6TbvvFyAdTPnP3xrkZM/se9yNXw/waJdw6ar92XNxuMHFFFtNP6DvYemLLSa/dQyIHQymZbryt0a3nTH6i+2V8NDmPRh/NjCfn44/GB5PzwYc7xZPzqHoGfFOpen29Rr0WkoN2Zc+8sD8aeqArW1cfVhXu7e9RWavy6r2QMCXNAkMPVkrZ5uPtRbcsQGnBPT4/qZ55GcrUJFiQV73zNv4U1t/t0yXr2L5Mz/8PUEsDBBQAAAAIAOhTg13l3pUeswoAAGNBAAAYAAAAeGwvd29ya3NoZWV0cy9zaGVldDIueG1slZxtU9u4Gob/isfMMHs+HGy9+C0kmUkh1nKmpQy0ux93TGLAZ5M4xzbQ7q8/I1uhSHn0WPRDW3JLsnJZKJdlOdPXuvm7fSrLzvux3ezamf/UdftJELSrp3JbtGf1vtz92G4e6mZbdO1Z3TwG7b4pi3VfabsJaBjGwbaodv582r9208yn9XO3qXblTeO1z9tt0fz8VG7q15lP/MMLt9XjUydfCObTffFY3pXd9/1NE8ynwVsr62pb7tqq3nlN+TDzF2QieCYr9CX+qMrX9t3/va64vys35aor1zM/9D351u7r+m8ZXvUvyUPtSu/n3X5TdTOf+V5X7z+XD91FudnM/AX3vWLVVS/lTbErZ/593XX1Vua+13ZFV878h6b+p9z1fegPJTu3Pyo8NKIale/5f+oN+G/vT3bq/f8P7yTvQd803n3Rlhf15s9q3T3N/NT31uVD8bzpbuvX30sFL5LtrepN2//tvQ5lk7Mk8r3Vc9vVW1Wd+N622g3/Fj8U9ndVUkt5qspTozzhZ8xWh6k6zKjDuKUCVxW4UYGHlgqRqhCZFWJLhVhViI0KEbVUSFSFpD9hA+H+9FwWXTGfNvWr1/Sl5Wlg7NDK24nx59OVLNGf/B5vN/OrnfyduOsafz6t2vm0m998Xlwv/7P4srz+9tWjIU2805OUEnLu3dSNd1dui10xDbr5NJDlg9V8GjT169vx6XB8Gp1F9h7QvgeZpQffvt9+WUy8v/o/nvfbctdWu9r7cnpCGTtfV/W/9OP3bS6HNkloafSyalfVflPtikPLQCMC79hNUz/AtTUETJ2CzA6ADZ0lNgJNtQW692mkGnRy+ooXIxVvykbCTc7rdQ1Uvxzr7ukJ5ex8X62g2suxXj/fd78aaIEW8pEWvt7/t+yql7r11qW32Dflbl39UzyWEEMx0tZy662Ktu5b6qqXM2/xUmyqoqteijPvsmxXTSVRkfPTE0qT83qCDAQ+DASO/CbwoTfU0htyekLS+BwaC6om62vKD7qXOZkGL+/PuirCLY2HJAipV3hhFIQUOu2qfvR2iF/n1B7l9kiAkYYsGkcWDY3Ex+1/UlHyjgk1mKgittmPKCaEWpio+hnAxB7l9kiAkcYkHmcS25nEx+OEGUyGIjSyMYkUk8zCJLaPE3uU2yMBRhqTZJxJYmeSHI8TbjAZitDYwoTSgQmNLUwS+zixR7k9EmCkMUnHmaR2JunxOIkMJik+TuR8wtR8wiAmqX2c2KPcHgkw0phk40wyO5PseJzEBpMMHydhOjCR8wnIJLOPE3uU2yMBRhoT6UhjUGQZG5VD9n6oJAYWVQadU5iaU0Auh4NAgwXJciQTcKazIQ5sCMKGHA+Z1GRD8M8gObdINtT2e3RoABo0SJYjmYAznQ11YEMRNvR43GQmG4qPG5qpOYYGIQfZUGTc2LMcyQSc6WyYAxuGsGHH44aEJhw2MtlEQcglnMwGhyEDx57lSCbgTIfjIMKEI3Ag1zVlVxWyzzh0gENiGxxEd5EsRzIBZzocB+UliPMSQHqJab2qkHXkyGlYwqHMBgfxXiTLkUzAmQ7HwX0JIr8EsF9i6i8Z8V/peBIOC21wEAFGshzJBJzpcBwkmCAWTAANJqYHkxERDlkQRnLOSYIwAuEgJoxkOZIJONPhONgwUUJLITiADxNTiMmIEZNwgEO4DQ6ixEiWI5mAMx2OgxaTDF+aoPalCQJ4MzHFmYyYM0kGdpTY2CHqjGQ5kgk40xc4HeyZIvZMAXsmpj4fCtmWbihXcGILHIroM5LlSCbgTIfjoM8U0WcK6DMx/ZmO+DMjakpiQRiDcBB/RrIcyQSc6XAc/Jki/kwBfyamQNMRgZbzdCynJGKDgwg0kuVIJuBMh+Mg0BQRaAoINDUFmo4ItJyneziJDQ4i0EiWI5mAMx2Og0BTRKApINDUFGg6ItByIo7VZSkMBxFoJMuRTMCZDkcJ9K97eQAcRKBVRrWRYwr0oZD1mj0d4Mjr0gSEoxqw3Vu6W37xFt8/L97utomr64vF9QK81TW0xcCRZs+EyniIwIwdYCLCrTIdpinch0I2mPI6NlHXsTDM+IMwb8tV2bbg3SnVFgzTngmVoTATB5iIoKtMh2kK+qGQ9Y4GHWDK614YZvJBmMNtRu+mXBePw427x2oF3XZcqqZhtvZMqAxl6+D3FFnupoDfU9PvD4VsGiYvmxN12QyzRfweyXIkE3Cmw3Hwe4qse1NA4Kkp8HRE4KWbJuqyGYaDCDyS5Ugm4Ey/Pe8g8AwReAYIPDUFno2sf8vPiVROcXEQpuAtd0TgkSxHMgFnOhwHgWeIwDNA4Kkp8KqQfU0hG+AQZoODCDyS5Ugm4EyH4yDwDBF4Bgg8NQWejQi8nMclHBra4CACj2Q5kgk40+E4CDxDBJ4BAs9MgWcjAi8n4h5OYoODCDyS5Ugm4EyH4yDwDBF4Bgg8MwWejQi8nIhTdV2cgXAQgUeyHMkEnOlwHFbAWWRfqmPACjgzBZ6NrIDLG7WZnHNCGxxkBRzJciQTcKbDcVgBZzG+VMfsS3UM2h5i+job2yDCFLvExg5ZIEeyHMkEnOnsHBbIGeLfDFggZ6Z/s7GdIuEARy7ZwXCQBXIky5FMwJkOJx2/OGGIQKtMuzhhpkAfClkvm5MBTkgCebcTgJN+8OLk5vb0hIbk/N/51bflBbgdMbVflCCZUBl2UcIcvJsh3s0A72amd7OxLSc8IKFkmtqYIt6NZDmSCTjTd0M6eDdHvJsD3s1M7+Zj+07YAIdEFjgc8W4ky5FMwJkOx8G7OeLdHPBuZno3H/Fukg5wKLXBQbwbyXIkE3Cmw3Hwbo54Nwe8m5nezcd2nkQKTmaDg3g3kuVIJuBMh+Pg3Rzxbg54Nze9m4/tPGEBIcPWP7kxA4CDeDeS5Ugm4EyH47IFG/FuDng3P9pmPeLdciImwx5ACxxsozW20xrbaj3u3dxh4ZwjC+ccWDjnpnfzkYVzORGTYSOgBc5HF87lD3fe7fKPq7urr9eLqzvvt9vlxZmXX10vPoOPjnBkPR3JBB9fT+cO+s6R9XQO+Dk3/ZyPbWDhA2Ma2xgjfo5kOZIJONPhOKyPc8TPObA+zk0/5yPr43I+J8NVMYGfgvjo+rjVPDmyHI5kgo8vh3MHm+eIzXPA5rlp83zE5sM4IHS4hrag/KjNf7/9tLgGUSISj2SCj0s8d5B4ntmXIzgg8dyU+EMh67TIFMrIhhKReCTLkUzAmf58jpL4iEBw9KIEG5J6UepelLkXVR/+cTpeNHJ/W+gdUr1o4t5q6t7XzLloHDr3NXY/W7H72YqZe1+5e6uouOhF3c9WnLj3NXU+sXHm3IHE4WwF75743ZbNY/9Ad+ut6udd12vCu5fVE+p8Ijc6BkfBJU8ncj48TuRD7QSqQeOJvO8NtRVNpA4dJ0s6ySnYVjSRGxKgo2cTud4LHSWZyA9DoA6LJ4vhOXwzoZNL+PjJRN5nBhKWTuRij3zK+hfi4RsBvhTNY7VrvU350M38sH+ovRnO0fBDV+/7Z7CHJ++Hx7HLYl02skDkew913R1+CObTTflYrH5eNsVrtXscvu1g0rh830H98FCtyst69bwtd93whQdNuSnkw//tU7Vvfa+ZVOuZX+x+ti/bTf9u3r5XYf5/UEsDBBQAAAAIAOhTg10nfHciuQIAAA4RAAAYAAAAeGwvY29tbWVudHMvY29tbWVudDEueG1stZhNbtswEIX3PsXAq3gT/siSLUFRETgpECBFjMQ9ACExkQpJdEg68LJ36AmCLAr0GPVNepJCsuUqaRfiIN1RJsHvaWb4OHKcqqqStTWwrcranI1za9cRISbNZSXMqVrLeluV90pXwppTpR+IWWspMpNLaauScEoDUomiHiex2NhcadMNkmUpavlFNPurmBx+7AYmiQ/s68LY4wNoeX82XgRj2C+7ys7GdAwmF2u5HyexlVubxDZZiFLW2e5ZFwo45bNoxEJCOZwYuZ1EcH4RE5vEZL+cHABvSTMciQfOpDmORH1CvY60ZENIITJ6vEe6u/o0iMUoPlXuMI6MISd0eowhH4TykKjQHTXF56tFPUwiWF2OWOCO9vHZ66M5a58fN2ISwUepC5Ep+PX1GxhZgdiUAmpprISsECPOD2uLSQT85w9Ic1GJTIy419Pfmxj0IkjH4GFPzO0KTlJVWy3sRtdqMvJoT9Hb2UGykPbSHHq/i+fiZgEnWSGglLZ4UpCqCiqhU7H7vntREaSqvi90JTQYCbl4knr33AZ9mESkL7FpK/F4gIfVG9KamvpyhnGkWzBGaHD09k25e1EfBvGQltFEMvhzmAahkJbB2SvUiPu9Vx12uXBkCpuzNENE1UNeMDQgdO7mhh5DJtBzRyFrk1N3FLIsefdWD299etpOWKndfdpDFq5He2L+9mnWU3S7IoubxYh6hIav622QQOSNSOctbu/YK6m1gKXQjxuJtO62kQi7m+k9NmS0F5B32HBQNLGNfJe8rrWZ9bTfncLny+tBeGx3z1rcvp4uCgGZgvNMldKksrboDDQHJ3RzWw/ptnROGHXziSm2k/fdUUij5dwdhTXasIcabh9T7GeDRxjr7KNvttRvJ5x1IH22qRv2L9NnHKcD25f7h3gU/6EB7kb7fx66J5P8BlBLAwQUAAAACADoU4NdO+jLxFsDAACEXAAAIAAAAHhsL2RyYXdpbmdzL2NvbW1lbnRzRHJhd2luZzEudm1s7dxdb5swFAbgv4K829IASdqGhEhTp95tk7ZJu6wcOAS3xkb4JCX99ZOBZE0ndZ00natz0zTG+PNJVPlFXXW1Xq+Mi1JXyQa0PNgdBl2tjUuNizKxa03q8gpq6cJa5a11tsQwt3Vqy1LlML6I0z3xW/fsay0C4+IUOswEFArF0Lsqatm8uhIUEmUmYjFZryavhujvSoYCPDRw6j35a+/HmtN/mJsqMnHfRVEU3WMSJSLIrW0Lp54hE0l8FUUX/U8/tWnqGsxEX6uRWGWivtDD5XaoqoeXDsQ4CWztIwQPVhmHBw2ZqBVC62ftL/tGgm0rCwUG+wnbx0zg0FdujYEc/RJkooUcx7V6sTQvdvd9+3q2Sm/u5qtVGkbx4Wyhxhk11ilU1qRy46zeISyDWrZbZUINJabzxWUyb3A5lqFt0vjSFzypAqs0ns2ablmB2laYXi+abvkcKlNAl8bLvXJqo7TCQ1qpogAjglJpnVtt20x8KMuyhHgwp4wDrG0BmZA7tGfb6uIouRot+vuDvoHkdwuT0zoW9ikYm99omT+KwG5cvmuh8Nsy1ut3zXd6tkPGGjjWQOhwY7vjCtXOhoXyW6isCaXGtB/jelWo/bGOvyWUWm1N6pft9LkYmxq83GoP5ZNE+b4PxbiJ0OWgRfB18wA5/uhH+8Xi0ehnu4efCqtb0NqNML+r5z/KPu7Q3imt13dSOxgknsr6Gt/s03o+XPC/DkO2elebdTIUj+/GN6fZvPwOYNPvNX3NpmlMX7FpKtM3bJrG9DWbpjK9YNM0pm/YNJHpacSmaUwv2DSV6ZhN05iOY0ZNhTph1ESoE0ZNhXrKqIlQTxk1FeoZoyZCPWPUVKjnjJoINQcvZKg5TKRCzckLGWpOE6lQc/RChprjRCrUnL2QoeY8kQh1wufUVKhnHChSoeZzajLUnChSoeZzajLUnChSoea/qclQc6JIhZofaCJDzYkiEeppxKipUHOiSIWaTz/IUHOiSIWaTz/IUHOiSIWaTz/IUHOiSIWan9IjQ82JIhVqfkqPCvWcE0Uq1PyUHhlqThSpUHP4QoaaE0Uq1By+kKHmRJEI9YzDFzLUnChSoebwhQw1J4pUqDl8IUPNiSIVag5fyFBzokiF+j+cU0/8vx//BVBLAwQUAAAACADoU4Nd8yTIq6oAAACVAQAAIwAAAHhsL3dvcmtzaGVldHMvX3JlbHMvc2hlZXQyLnhtbC5yZWxztZE9DsIwDEavEuUAccvAgNpOLKyoF7DSNI3In5JQ0tujClpaiYGFzf5sPz3J1VVoTMrZOCgfSTbaxpoOKfkTQOSDMBiZ88Jmo3sXDKbIXJDgkd9QCjgUxRHClkGbassk7eTFL0TX94qLs+N3I2z6AgbuzDyKlLQYpEg1hazXdClKlo2m5NLVdD2AvzmNRp8DPpSVe6vuFX6k31slGxc7tFOcG2gq2H2heQJQSwMEFAAAAAgA6FODXS06lp28CgAAgT8AABgAAAB4bC93b3Jrc2hlZXRzL3NoZWV0My54bWy1m29zmzoWh7+Khsxk7n2xAf0BbMfxjNsYbXbaNJO03Zc71CYpe23wAkna++l3BHIa5HMO5EX7om3ySAI/2Ph3JDF/Lqu/6u9Z1rAfu21RX3jfm2Y/8/16/T3bpfVZuc+KH7vtfVnt0qY+K6sHv95XWbppO+22vgiCyN+leeEt5u3vbqrFvHxstnmR3VSsftzt0urnu2xbPl943Dv84jZ/+N6YX/iL+T59yO6y5sv+pvIXc/9llE2+y4o6LwtWZfcX3pLPtJqaDm2Lr3n2XL/6P2vSb3fZNls32ebCCzxmXtq3svzLwKv2V+ZQRcZ+3u23eXPhSY815f5Ddt+8z7bbC2+pPJaum/wpu0mL7ML7VjZNuTPcY3WTNtmFd1+Vf2dFew7toczJ7Y8ad4PYQc1r/p99Ad7L6zMn9fr/h1eStKJvKvYtrbP35fbf+ab5fuFNPLbJ7tPHbXNbPv8zs/JCM9663Nbt3+y5axufxaHH1o91U+5sd+6xXV50/6Y/rPZXXSZIe2HbC6c9V2cS6yNtH+n0kQrpoGwH5XRQAdIhtB1Ct0OEdIhsh8jpEAqkQ2w7xO0F6wy3l+cybdLFvCqfWdW2NpdBysMoLxfGW8zXpkV78Vu9zYWXF+YzcddU3mKe14t5s7j5sLxe/Wv5cXX9+RMTgYjZ6clEcH7ObsqK3WW7tEjnfrOY+6a9v17M/ap8fjm+6I4vwrMQPwPRnsEUOYPPX24/LmfsP+0fxv5YFXVelCx5LDbpLiuadMuWRVmzJC/SvP6zfzLtAVbdAXiAHOEyr9f5fpsX6eEwwCCaPsubqryHe/d8SHs9prgN2Z0sx3RU+Q44vXcD3aAr1XZ8P9DxJqtOT4SMz8tNCXS/HDrd0xOh5Pk+X0O9V0Nn/fit+TVADYyQDIzw6dt/syZ/Kmu2ydhyX2XFJv87fcggh3pgrNWOrdO6bEdq8qcztnxKt3na5E/pGbvM6nWVG1X8/PREiPi8nBFvBNW9ERTxsVDd2QjkbPjpCZ9E59B7wfaUbU/zrfe04HP/6fVVt00UMnjA/UCwlAWhHwjostv+4cshfl1THCU40iDqKQuHlYXdINHx+O/CYyfCcRLSTrh1wgXiJMSd4CjBkQZRz0k07CTCnUTHTqTjpGsiQsxJaJ1MEScR7gRHCY40iHpO4mEnMe4kPnaiHCcx7USIzomIECcx7gRHCY40iHpOJsNOJriTybGT0HEyGb6fSHs/kZCTCe4ERwmONIh6TqbDTqa4k+mxk8hxMh1wMumcmPsJ6GSKO8FRgiMNop4Tk5GGpJg2mJUDe60ldrQc2qD32dB6mSJeDgNAYgiWEEzDrO+Gj3DDCTf82M3EdcNpN+beYtwI7HN0GAB0g7OEYBpmfTdihBtBuBHHbqauGzHgZmrvMcIPFOhGEG5wlhBMw6zvRo5wIwk3HZPidZwLXDm2kcRuNqEfKCNnismxA2B271Yfl9dLdrliN7efvi5fysA627F1WTTZ6YkIg/NNyYryCcz6hyOAinGm+wwsbZgJ4fkm3WQsfcnk7I+6LXpMXt9X5VP6J5HH+YhAzhVxkaDM7YZuPpC6zTeBuUg8wi4SEbsJlhBMw6wvZ0T05kT25kD45m76to3wqDnt5AiJySHyN8ESgmmY9eWMyOCcCOEcSOHcjeF8IIebrGnkyACTQwRxgiUE0zDryxkRxjmRxjkQx7mbx/lAIA+kH4Tm3hf7QQjKIRI5wRKCaZj15YxI5bzLsUJAcoBczt1gzgeSOQ86OVxhcohoTrCEYBpmfTkj4jmf0lMkAp8i4UB+526A5wMJnsedO8Exd0SEJ1hCMA2z/qzriBQviBQvgBTP3RhvG+G3JGXlRIgcQcR4giUE0zDryxkR4wUR4wUQ47mb48VAjpfc3pKkH0SgHCLHEywhmIZZX86IHC+IHC+AHM/dIG8b4ffr2A8ic0vimBwiyBMsIZiGWV/OiCAviCB/YL05SDfIHxqh9xxl5cSYHEnIwVlCMA2zvpwRAVoQAVoAAVq4AVoMBGhzI45seQzLIQI0wRKCaZj15dgA/WuBEZBDBGjLRPxajhugD42wpTwx6eSY+jgG5dgBsDWuu9VHtvzy4Vftp6+u3y+vl+CSWzeWnEIycaYtUwEhMxohkwjclvVluoH70AiTaerp2NbTsMzojTJvs3VW12DlbMeCZeJMW0bKjEfIJAK6ZX2ZbkA/NMJkmro3tnUvLDN+o8xuuZPdZJv0oVtAfMjX0PLnyg4Nu8WZtox0OyLfC2LaXQD5Xrj5Xgzl+2nn1pTNsFsi3xMsIZiGWV/OiHwviPl3AQR44QZ4MRDgTTaNbdkMyyECPMESgmmY9bcJjAjwkgjwEgjwwg3wcmAe3nxPTMwtLvKDCbj0TwR4giUE0zDryxkR4CUR4C3rzacKN8AfGqHzqdNODpeYHP6751MPRwAV40z32W+aT5UjCglJFBISKCSEW0jIgULCfJ+YiyQC7CIRhQTBEoJpmPXljCgkJFFISKCQkG4hIQcKCfOF0MqJMTlEIUGwhGAaZn05IwoJSRQSEigkpFtI2EboO8d8IUxsfT4F5RCFBMESgmmY9eWMmImXIT5lKIGZeOkWEnJgJt4sXE/NvS/A5BAz8QRLCKZh1pczYiZeRvSUocSnDCW0XcatG+TQhhlp3cWYO2KinmAJwTTM+u5GTNRLog6QwES9dOsAObRzJujkmKlDWA4xUU+whGAaZn05k+EiSRJB3rJekSTdIH9ohJbvcScn4L5Z/QXkTN5YJN3cnp6IgJ//I7n6vHoPRowJXhwRTFtGFUdyRP6XRP6XQP6Xbv6XQ1twlM8D43SCOSXyP8ESgmmY9XeHjsj/isj/Csj/0s3/amgfjuzk8BCRo4j8T7CEYBpmfTkj8r8i8r8CJvClm//VwAQ+n3RyhMDkEBP4BEsIpmHWlzMidysid1vWK46km7sPjbDiSIRWzhSTI353cXQ4AqgYZ7rPflNxpEbkf0XkfwXkf+Xmf9uIWhXnvNuSaTaqABeJyP8ESwimYdaXM2ZrPJH/FZD/1dH294H8b74QeLc3E5FDbYCndsBTW+CH878asZCgiIUEBSwkKDf/q4GFBPOFwLsNmoicty4kmB/u2O3q69Xd1afr5dUd++N29f6MJVfXyw/gIz2KWF8gmFbD6wtqRBmhiPUFBdQJyq0T1NCGHvvpFBHmmKgTCJYQTMOsL2fEeoEi6gQFrBcot05QA+sF5nuFd9U5h59Oeet6AZqAFbE8QDCthpcH1IiqQhFVhQKqCuVWFWqgqggin4uulkdUvrWq+HL7bnkNqiSKCYJpNVxMqBHFhJri0yIKKCaUW0yood1A0qoMMZVEMUGwhGAaZp0c/9XzoLusemgf963ZunwsmvbFvvq1fX5ZzcyOM/8IXKrJzFyIY2IeeeZQDxHNzAIkNFY4M/fhY7ISs0SAY4UzszIMHX06MxNe0FHimfkUAn1kNFt2T2m7RMwu4ePHM7PgBxA5mZlq1zyD+0tx97z4x7R6yIuabbP75sIL2keeq+5d2f3QlPv2Cd3uuezuYd0s3WSVaRB67L4sm8MP/mK+zR7S9c/LKn3Oi4fuWfhZNeZp+PL+Pl9nl+X60Twv2z0OX2Xb1DwaXn/P97XHqlm+ufDS4mf9tNu2r+blqfvF/wFQSwMEFAAAAAgA6FODXYtEmBgQAgAAHwoAABgAAAB4bC9jb21tZW50cy9jb21tZW50Mi54bWy1Vktu2zAQ3fsUA63sjUl9/BNkAYaDAgVaNGhzgYE0tlSIokNSgZe9Q08QdFGgx6hv0pMU1qdQHS8UIt6ResS8x5nHGUWJFIJKo+EoilKvncyYQ8iYTjISqKfyQOVRFDupBBo9lWrP9EERpjojMqJgHudzJjAvnTjCymRS6W4R3xdY0lc8x5cRaz92Cx1HLfeHXJt/G1C0WzvbuQPNsffp2uEO6AwP1KzjyNDRxJGJt1hQmZ6eVS7B494iHLkrxj0YazpOQtjcRczEEWuOs5bgkmlhx+TNX83kzuwvFZyp9pMQvN+/IMlQYIojj9eAIXUJuDXwWOEkhHekckwl/Pn2HTQJwKpAKEkbgjTHQcItq+GtWhn5JITPDzBOZGkUmkqVcjLyeXut4xV0kCzL0nGf8VmXz+2nLYzTHKEgkz9JSKQAgSrB08/TDxlCIstdrgQq0AQZPpE6PdcpHCTR45aZC3oSh7nL8yyzsWB8/joq35LqbORl54dLIy87K/SAQWICOzF+x7m/ak63Rpun9QLlLuOr7n3d1kG+ZdPgy57EB1IK4R7VY0WWWkd81QbM3yigy+uATdHfIOCgbNrOlUVP6xdUWMHHKWyUualY29HUuLPx7l2OkErYpLIgnVB5U8WBb2nWgLnutcbAZzVg1RgCy8bguj0xL56+6/UU2UytwHaYdjm6Rc9h//2KdTsd/wVQSwMEFAAAAAgA6FODXe8b0hK9AgAAYiwAACAAAAB4bC9kcmF3aW5ncy9jb21tZW50c0RyYXdpbmcyLnZtbO3aT2/aMBQA8K8SudemJAHaYQjS1Km3bdI2acfKxC/EreMXxQ8a+uknJ4GVTuo6afLJFyCO/773Cwoxq67W65WxCbeVaECLA+4o6mptLDc2ydmuNdwWFdTCxrUqWrRYUlxgzbEsVQHjGzu1Sd9qs681i4xNOXSUM5CK2DC6krVoXp2JpCCRs5RN1qvJqym6VtlQQIcGTqNnfx39WHP6D2tTMmf3XZIkyT1lScaiArGVVj1DzrL0Okku+1e3tCm3DeWsr9UIqnJWX+rhdDtU1cNbB2xcBLX4CNEDKmPpoCFntSJo3ardaddJtG2FVGCoXzA+5oyGsQo0BgpyIchZCwWNsXoRmhfZfV9ez6L0ZjZfRWmYxcVZoMYVNWgVKTRcbCzqHcEyqkW7VSbWUBKfL66yeUPLsYyw4emVK3hSkiqezmZNt6xAbSviN4umWz7HykjoeLrcK6s2Sis68EpJCYZFpdK6QI1tzi7KsiwhHcwpY4FqlJAzsSM8S6tNk+x6tOjaR30H2e8eJqc4SnyKxu43WhSPLMKNLXYtSJeWsV6fNTfoWYYMGjjWIOhog90xQrXFWCqXQoUmFpp4P8f1Sqr9sY5rEguttoa7sJ2ui7GrwcutdlA+CRLvuyjGJEJXgGbR180DFPSjn+0XpKPRz7iHn4qqW9DajjC/q+c/yj7uCO+U1us7oS0MEk9lfY1v+LSeDyfcx2HKqHe1WWdD8Xg0HpxW8/I7IJh+r+mbYNqP6etg2pfpD8G0H9PpLKD2hXoRUHtCHe4+fKGeJgG1J9Th9sMb6jSg9oR6EVD7Qp0F1H5QZ2lA7Qv1NKD2g3oaUHtDPQuoPaGeBtS+UM8Dak+owyM9b6jDfqIv1OGRnjfUYUPRF+rwSM8b6rCj6An1LAuofaEOO4q+UIcfir5Qz8KOoi/U/+GeeuL+XPwLUEsDBBQAAAAIAOhTg10+1MqOqQAAAJUBAAAjAAAAeGwvd29ya3NoZWV0cy9fcmVscy9zaGVldDMueG1sLnJlbHO1kcEOgyAMhl+F8ADUeNhhUU9edl18AYKIZBQIMIdvv5hNp8kOu+zW/m2/fEmrqzQ8aWfjqH0kGY2NNR1T8meAKEaJPDLnpc1oBheQp8hcUOC5uHEloSyKE4Q9gzbVnkm62ctfiG4YtJCtE3eUNn0Bg3C4jCIlHQ9KpppCNlu6FiXLaCi59DXdDuBvThOaNvCHtupo1b/Cj/R7q2TTasftHJcGmgoOX2ieUEsDBBQAAAAIAOhTg11z17+1VAQAAEktAAANAAAAeGwvc3R5bGVzLnhtbN1a4Y6jNhB+FcQDHBASNlSAtOV2pUptddLtj/tLgkksGUyNs03u6avBJJCsZy/JeXOkiaKAx/PNN+MZbGFHjdwx8nVNiLS2Jaua2F5LWf/mOM1yTcqs+cRrUm1LVnBRZrL5xMXKaWpBsrwBpZI5E9cNnDKjlZ1E1aZ8LmVjLfmmkrHt2k4SFbzqWzzfVi1JVGUlsV4zFttpxuhC0LZzVlK2U80TaFhyxoUl16Qkse1BS/NdiT11BzQ7nJJWXECjoyyc2nkUNGMgX3QIvQGxWsT2c/cZWpn4hgG9wDTgw6WAl1E59L44EtdrHrmczmaPnklAzSi7V/s2uSiGZ/W+tfdHgO1fk0QFZexQtnNbNSRRnUlJRPVMGWt12sY3Iqu7ftnVJLZXItt5k5l9tkLDGc3B5CodMvf86fMsbWEGqj8J+tl9cp98w6B9jE2C+vA1DZo+TT8H5t2fpPhAtX9NEi24yIk4JFlo75uSiJFCOkkk6GoN/5LXkNJcSl46SZTTbMWrrM3AvcZQ02pntdiW63ZWOkp/t/203KBrZ+NMjbZvS+dMBcnrPe8zNVRnY46NMnhjpXPhEP2I+nECX54xZ0THuV3+XsDmWoc/KP7jK24d8+6iSaIlYewr4H0r+oWznUTbwlIL7D9yWFtbMFPvLylj3aWCUTeAP0RT2APY6XW4Vk1fufx9IyWv2vt/NlySL4IUdNveb4sDAQx93qNPTtCzuma7R0ZXVUmU82cbTKJsr2etuaDfeSVhjbMklSTCtl6JkHQ5aIEQbQucZtjT9Ic0vdvStP4VWf1CtrJb0p3L2f14zlBqP8vYw3JtzGG+MWkTccYyw1zRfVBIR0NwHE+tizhP7pCzf4ecp3c4VQTj4PwjmrOe5nTUoZ2Gd0j6lwXaxJSGzRi+kVXqIB6zUY8hknjjJv3LAm0i8YK7K5Xg7mKMFff0+uIeFsrDvTyhEdLjru4hac+7x1APWY871vonaTBqzsiUNW7S+sfp3XB2Ec4PRlZLGPrc9FrsYdTxRhJ73KT1iX0DzibWCbeNspE3nu+8lTFQKzd4kfZ+3klej+ttHxAysvY0/qh0r39UOt1+zmDT6GjL6NBqwRGR2P4bjnGxHsJabCiTtOru1jTPSRWf7hw1SSSzBSPH+K5t5aTINky+HISx3V//RXK6KcNDry/gVterv/4Tdt3USaR216xJIlrlZEvytLsVq8XgdIHr9vtpp5L+2MVbCaajZHoJyDA7GANMR2lhdv5P/sxRf5QM4zbXSuaozhzVUVo6Sdp+MTt6nTAMQ72nYej7QYBFVJ2AecMgxeIWBPDTo2HcQAOzA5YuizU+2niGvJ8H2Ji+lyGYp3gmYp7isQaJPm6gEYb60cbsgAY2CljugH29HcgpvY7vw6hi3LAKxiVhiEkgF/U5GgRIdAL46scHqxLfD0O9BGR6Br6PSaAacQnGADhgEl+dtjuZj5z9POX0h6eT/wBQSwMEFAAAAAgA6FODXZeKuxzAAAAAEwIAAAsAAABfcmVscy8ucmVsc53SS2oDMQyA4asM3neUptBFyGTVTXal5AKqrXkwtiVklbq3D8kmmdAX2YufT0LbN4poE+cyTlKammIunRvNZANQ/EgJS8tCuabYsya00rIOIOhnHAjWq9Uz6HXD7bbXzebwJfSfIvf95OmF/UeibN+EbyZcc0AdyDpXI3yyzu/Mc1tTdM0+dE734dHBnZaft4NEhgENwbPSgygLqU1ULpzA/lVZynliAVrfDfr7OFSNcqDwOwlFFqKnkwgWP7A7AlBLAwQUAAAACADoU4NdyUZzwWIBAAA7AwAADwAAAHhsL3dvcmtib29rLnhtbLWS30rdQBDGXyXsA7jxaAUPSaBojx6wrVTxfrKZmMHdnTA78VhfqE/QJ/DFShJCAwXpjVfzbxl+3zdbHFieauan7CX4mErTqfZba5PrMEA64h7jS/AtSwBNRyyPNvWC0KQOUYO3mzw/swEomqpYdt2KXRes6JQ42qoYGw+Eh/R3PpbZMyWqyZP+LM2UezRZoEiBXrEpTW6y1PHhmoVeOSr4OyfsfWmO58EDipL7p303Qt5DnaaOQv0DlLg0Z3luspYk6fRi2g9O6RnvoZ6rQXlHXlEuQfFKeOgpPo5rbFXYlYzJhyXOJm7lf2zktiWHl+yGgFFnHwX9CBhTR30yWYSApdnHpDK8/Xr7jWmUhaj7ZpaooLgyTLbUlEb2zUT5cURfvq44Nu9wbD6YY/d5tyI5eYfkZLrbcqwGW4rYfIOAyVaFA+9uJRvD5Ozm9NPxucnawfsL8O57vGFoltsv/7b6A1BLAwQUAAAACADoU4Ndu2zq7LoAAAAaAwAAGgAAAHhsL19yZWxzL3dvcmtib29rLnhtbC5yZWxzxZM9DoJAEEavQvYADIJaGKCysTVeYLMOLGH/sjNGvL1RC9jEwsZQTb4p3veKmfqMRvLgHekhUDZZ46gRmjkcAEhptJJyH9BN1nQ+WsmU+9hDkGqUPUJZFHuIS4Zo6yUzuzwC/kL0XTcoPHp1s+j4CxjuPo6kEVlkFxl75EbAZOY1wXts8skakZ2ujYin60bA2kJlIlSuL1QlQtUfhYgfBmm2+eSkfvvHetZocW5/x88yPZLdywGSV2ifUEsDBBQAAAAIAOhTg12eMdryRwEAAE4GAAATAAAAW0NvbnRlbnRfVHlwZXNdLnhtbM2VwW7DIAyGXyXKdSp0nbTD1PSy7rr1sBdgxGlQASPspunbT6RLpU1ttqiV1gtGAv+f+Y1g/r4PQFnrrKcir5nDk5Ska3CKBAbwrbMVRqeYBMa1DEpv1BrkbDp9lBo9g+cJJ418MV9CpbaWs5eWwZNBX+QRLOXZ82FjYhW5CsEardigl40vf1AmXwQRwXZ7qDaB7lpnc3mSkFbOA87nNYN5JwrDqjIaStRbB55F4+wyqp3x6wR4ayBGU0K2UpFflYMil62VxHsLJIZr/J1FIYIqqQZgZ8VBtLfkDJlrcHAY7y/mdzJDwBL1KmIgqTHCeFzf85Q9CREDRDbDRzwSVQgXnw/StSih/CO7tXKHcdP1g2QXLvf4e4+P+iPrmP1THRpdyqZ+cm0/ev2RdjzciB3XbssIOz4QN9d+gFIUThnf82X3jSw+AVBLAQIUAxQAAAAIAOhTg11Gx01IlwAAAM0AAAAQAAAAAAAAAAAAAACAAQAAAABkb2NQcm9wcy9hcHAueG1sUEsBAhQDFAAAAAgA6FODXdGvnE/3AAAAKwIAABEAAAAAAAAAAAAAAIABxQAAAGRvY1Byb3BzL2NvcmUueG1sUEsBAhQDFAAAAAgA6FODXZlcnCMPBgAAnCcAABMAAAAAAAAAAAAAAIAB6wEAAHhsL3RoZW1lL3RoZW1lMS54bWxQSwECFAMUAAAACADoU4NdguHAhKoHAAClFgAAGAAAAAAAAAAAAAAAgIErCAAAeGwvd29ya3NoZWV0cy9zaGVldDEueG1sUEsBAhQDFAAAAAgA6FODXeXelR6zCgAAY0EAABgAAAAAAAAAAAAAAICBCxAAAHhsL3dvcmtzaGVldHMvc2hlZXQyLnhtbFBLAQIUAxQAAAAIAOhTg10nfHciuQIAAA4RAAAYAAAAAAAAAAAAAACAAfQaAAB4bC9jb21tZW50cy9jb21tZW50MS54bWxQSwECFAMUAAAACADoU4NdO+jLxFsDAACEXAAAIAAAAAAAAAAAAAAAgAHjHQAAeGwvZHJhd2luZ3MvY29tbWVudHNEcmF3aW5nMS52bWxQSwECFAMUAAAACADoU4Nd8yTIq6oAAACVAQAAIwAAAAAAAAAAAAAAgAF8IQAAeGwvd29ya3NoZWV0cy9fcmVscy9zaGVldDIueG1sLnJlbHNQSwECFAMUAAAACADoU4NdLTqWnbwKAACBPwAAGAAAAAAAAAAAAAAAgIFnIgAAeGwvd29ya3NoZWV0cy9zaGVldDMueG1sUEsBAhQDFAAAAAgA6FODXYtEmBgQAgAAHwoAABgAAAAAAAAAAAAAAIABWS0AAHhsL2NvbW1lbnRzL2NvbW1lbnQyLnhtbFBLAQIUAxQAAAAIAOhTg13vG9ISvQIAAGIsAAAgAAAAAAAAAAAAAACAAZ8vAAB4bC9kcmF3aW5ncy9jb21tZW50c0RyYXdpbmcyLnZtbFBLAQIUAxQAAAAIAOhTg10+1MqOqQAAAJUBAAAjAAAAAAAAAAAAAACAAZoyAAB4bC93b3Jrc2hlZXRzL19yZWxzL3NoZWV0My54bWwucmVsc1BLAQIUAxQAAAAIAOhTg11z17+1VAQAAEktAAANAAAAAAAAAAAAAACAAYQzAAB4bC9zdHlsZXMueG1sUEsBAhQDFAAAAAgA6FODXZeKuxzAAAAAEwIAAAsAAAAAAAAAAAAAAIABAzgAAF9yZWxzLy5yZWxzUEsBAhQDFAAAAAgA6FODXclGc8FiAQAAOwMAAA8AAAAAAAAAAAAAAIAB7DgAAHhsL3dvcmtib29rLnhtbFBLAQIUAxQAAAAIAOhTg127bOrsugAAABoDAAAaAAAAAAAAAAAAAACAAXs6AAB4bC9fcmVscy93b3JrYm9vay54bWwucmVsc1BLAQIUAxQAAAAIAOhTg12eMdryRwEAAE4GAAATAAAAAAAAAAAAAACAAW07AABbQ29udGVudF9UeXBlc10ueG1sUEsFBgAAAAARABEAlAQAAOU8AAAAAA==';
+document.querySelectorAll('[data-xlsx]').forEach(b=>b.addEventListener('click',()=>{
+  const bin=atob(XLSX_B64);const u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
+  const blob=new Blob([u],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='Modelo_Planejamento_2027_semanal.xlsx';
+  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+  toast('Download do modelo iniciado');
+}));
+document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{
+  const txt=document.getElementById('prompt').textContent;
+  try{await navigator.clipboard.writeText(txt);toast('Prompt copiado!');}
+  catch(e){const r=document.createRange();r.selectNodeContents(document.getElementById('prompt'));const s=getSelection();s.removeAllRanges();s.addRange(r);toast('Selecionado: use Ctrl+C');}
+}));
+</script>
+</body>
+</html>
